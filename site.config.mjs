@@ -1,0 +1,47 @@
+// =============================================================================
+//  DATOS DEL DESPACHO — único archivo que hay que rellenar.
+//  Todo lo que empieza por "PENDIENTE" aparece en la web y `npm run build`
+//  avisa de ello. No publique la web con datos pendientes.
+// =============================================================================
+
+export const site = {
+  // Dominio definitivo de la web de multas (sin barra final).
+  url: "https://triplexabogados.es",
+
+  marca: "Multas de tráfico",
+  despacho: "Javier de Ramos Abogados",
+  abogado: "Javier Jesús de Ramos Gimeno",
+  abogadoCorto: "Javier de Ramos",
+  colegio: "Ilustre Colegio de Abogados de Toledo",
+  colegioSigla: "ICAT",
+  numColegiado: "2.885",
+  desde: 2009,
+  titulo: "Licenciado en Derecho", // LSSI art. 10.1.d.2º
+  paisTitulo: "España",
+
+  nif: "07234718E", // LSSI art. 10.1.e — obligatorio
+
+  direccion: { calle: "C/ Cardenal Cisneros, 7 (local)", cp: "45200", localidad: "Illescas", provincia: "Toledo" },
+  geo: null, // { lat: 40.12, lng: -3.84 } para el enlace «Cómo llegar»
+
+  telefono: "698 41 81 09",
+  telefonoE164: "+34698418109",
+  whatsappE164: "34698418109",
+  email: "javierderamos@icam.es",
+  horario: "Lunes a viernes, de 9:30 a 14:00 y de 16:30 a 19:30 (cita previa)",
+
+  redes: {
+    facebook: "https://www.facebook.com/DRGABOGADOSMADRID",
+    instagram: "https://www.instagram.com/abogado_deramosjavier/",
+    tiktok: "https://www.tiktok.com/@abogadojavierdramos",
+  },
+  webPrincipal: "https://abogadosillescas.com",
+
+  // Multas de toda España se tramitan por vía telemática; delitos de tráfico, en estos partidos judiciales.
+  zonas: ["Illescas", "Toledo", "Madrid", "Valdemoro", "Getafe", "Parla", "Fuenlabrada", "Seseña", "Yuncos", "Esquivias"],
+
+  googleReviewsUrl: "", // enlace a su ficha de Google (opcional)
+  asistenteIA: true,
+};
+
+export const hasPending = (obj = site) => JSON.stringify(obj).match(/PENDIENTE[^"]*/g) || [];
