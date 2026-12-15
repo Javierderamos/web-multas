@@ -342,7 +342,7 @@ const finalCta = (titulo = "¿Le ha llegado una multa?") => `
 write("/", layout({
   path: "/",
   title: `Abogado para recurrir multas de tráfico | ${site.despacho}`,
-  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 150 € + IVA (precio orientativo), identificación del conductor, reposición, apremio y alcoholemias. Abogado colegiado en Illescas (Toledo) desde ${site.desde}.`,
+  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 200 € + IVA (precio orientativo), identificación del conductor, reposición, apremio y alcoholemias. Abogado colegiado en Illescas (Toledo) desde ${site.desde}.`,
   jsonld: [orgLd, faqLd(servicios[0].faq)],
   body: `
 <section class="hero">
@@ -354,7 +354,7 @@ write("/", layout({
       <ul class="hero-trust">
         <li>${I("escudo")} ${esc(site.colegioSigla)} n.º ${esc(site.numColegiado)}</li>
         <li>${I("casa")} Despacho en ${esc(dir.localidad)} desde ${site.desde}</li>
-        <li>${I("euro")} Alegaciones desde 150 € + IVA, orientativo</li>
+        <li>${I("euro")} Alegaciones desde 200 € + IVA, orientativo</li>
       </ul>
     </div>
     <figure class="hero-photo">
@@ -382,7 +382,7 @@ ${finalCta()}`,
 write("/servicios", layout({
   path: "/servicios",
   title: `Servicios y precios para recurrir multas | ${site.despacho}`,
-  description: "Precios orientativos para recurrir multas: alegaciones 150 €, identificación del conductor 200 €, reposición 250 €, apremio 300 € y defensa penal de 1.000 € a 1.500 € según la fase (IVA no incluido).",
+  description: "Precios orientativos para recurrir multas: alegaciones 200 €, identificación del conductor 200 €, reposición 250 €, apremio 300 € y defensa penal de 1.000 € a 1.500 € según la fase (IVA no incluido).",
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap">

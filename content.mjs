@@ -41,9 +41,9 @@ export const servicios = [
     icono: "documento",
     titulo: "Alegaciones a una multa",
     corto: "Alegaciones",
-    precio: 150,
+    precio: 200,
     h1: "Recurrir una multa de tráfico: alegaciones",
-    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos. Revisión de la denuncia, plazos y pruebas. Precio cerrado: Precio orientativo: 150 € + IVA. Abogado en Illescas (Toledo).",
+    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos. Revisión de la denuncia, plazos y pruebas. Precio orientativo: 200 € + IVA. Abogado en Illescas (Toledo).",
     resumen: "Revisión de la denuncia y escrito de alegaciones dentro de los 20 días naturales.",
     intro: [
       "Una multa no es firme mientras no termina el procedimiento. Las alegaciones son el primer momento para defenderse: se presentan en los 20 días naturales siguientes a la notificación de la denuncia y permiten pedir las pruebas en que se apoya.",
@@ -64,7 +64,7 @@ export const servicios = [
     faq: [
       { q: "¿Qué pierdo si pago con el 50 % de descuento?", a: "Si paga en los 20 días naturales, el procedimiento termina: renuncia a presentar alegaciones y la sanción queda firme en vía administrativa (art. 94 de la Ley de Tráfico). Solo cabría recurso contencioso-administrativo." },
       { q: "¿Y si no hago nada?", a: "En las infracciones leves, en las graves sin puntos no notificadas en el acto y en las graves y muy graves notificadas en el acto, si no alega ni paga en 20 días naturales la denuncia vale como resolución y la sanción se puede ejecutar a los 30 días naturales de la notificación (art. 95.4)." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA por el escrito de alegaciones. Antes de contratar revisamos la multa para comprobar si tiene sentido recurrirla." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 200 € más IVA por el escrito de alegaciones. Antes de contratar revisamos la multa para comprobar si tiene sentido recurrirla." },
     ],
   },
   {
@@ -101,9 +101,9 @@ export const servicios = [
     icono: "reloj",
     titulo: "Multas de velocidad y radar",
     corto: "Velocidad",
-    precio: 150,
+    precio: 200,
     h1: "Multas de velocidad y radar",
-    meta: "Recurso de multas por exceso de velocidad captadas por radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Desde Precio orientativo: 150 € + IVA.",
+    meta: "Recurso de multas por exceso de velocidad captadas por radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Precio orientativo: 200 € + IVA.",
     resumen: "Revisión de la fotografía, del cinemómetro y de la cuantía según el exceso.",
     intro: [
       "En las multas de radar la prueba es técnica: la fotografía, la identificación del vehículo y el aparato que midió la velocidad. Se puede pedir que se aporten al expediente.",
@@ -122,7 +122,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿Cuándo es delito un exceso de velocidad?", a: "Cuando se supera en más de 60 km/h el límite en vía urbana o en más de 80 km/h en vía interurbana (art. 379.1 del Código Penal). En ese caso ya no es una multa administrativa, sino un procedimiento penal." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA por las alegaciones. Si es un asunto penal, la defensa tiene otro presupuesto." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 200 € más IVA por las alegaciones. Si es un asunto penal, la defensa tiene otro presupuesto." },
     ],
   },
   {
