@@ -27,7 +27,7 @@ export const site = {
   telefono: "698 41 81 09",
   telefonoE164: "+34698418109",
   whatsappE164: "34698418109",
-  email: "javierderamos@icam.es",
+  email: "trafico@triplexabogados.es",
   horario: "Lunes a viernes, de 9:30 a 14:00 y de 16:30 a 19:30 (cita previa)",
 
   redes: {
