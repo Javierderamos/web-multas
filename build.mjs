@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { site, hasPending } from "./site.config.mjs";
 import { servicios, plazos, datosClave, anatomia, conPrecio, euros } from "./content.mjs";
 import { seal } from "./lib/seal.mjs";
+import { guias, fechaGuias, fuenteHtml } from "./guias.mjs";
 
 const OUT = "public";
 const year = new Date().getFullYear();
@@ -96,6 +97,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
       <ul>
         <li><a href="/servicios/"${is("/servicios")}>Servicios y precios</a></li>
         <li><a href="/plazos-multas/"${is("/plazos-multas")}>Plazos</a></li>
+        <li><a href="/guias/"${is("/guias")}>Guías</a></li>
         <li><a href="/despacho/"${is("/despacho")}>El abogado</a></li>
         <li><a href="/contacto/"${is("/contacto")}>Contacto</a></li>
         ${site.asistenteIA ? `<li class="nav-cta"><a class="btn btn-primary btn-sm" href="/analizar-multa/">Analizar mi multa</a></li>` : ""}
@@ -126,6 +128,7 @@ ${body}
       <p class="footer-h">Información</p>
       <ul>
         <li><a href="/plazos-multas/">Plazos de una multa</a></li>
+        <li><a href="/guias/">Guías prácticas</a></li>
         ${site.asistenteIA ? `<li><a href="/analizar-multa/">Analizar una multa con IA</a></li>` : ""}
         <li><a href="${site.webPrincipal}" rel="noopener">Web del despacho</a></li>
         <li><a href="/aviso-legal/">Aviso legal</a></li>
@@ -471,6 +474,62 @@ ${decisionBlock()}
 ${finalCta("¿Cuándo le notificaron la multa?")}`,
 }));
 
+
+// ------------------------------------------------------------------ GUÍAS
+const autorLd = { "@type": "Person", name: site.abogado, jobTitle: "Abogado", worksFor: { "@type": "LegalService", name: site.despacho, url: site.url + "/" } };
+const guiaCard = (g) => `<li><a class="guide-link" href="/guias/${g.slug}/"><span>${esc(g.titulo)}</span>${I("flecha")}</a></li>`;
+
+write("/guias", layout({
+  path: "/guias",
+  title: `Guías sobre multas de tráfico | ${site.despacho}`,
+  description: "Guías prácticas sobre multas de tráfico: plazos para recurrir, notificaciones en la DEV, margen de error del radar, alcoholemia y juicio rápido, e identificación del conductor.",
+  jsonld: [orgLd],
+  body: `
+<section class="page-hero"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Guías</span></nav>
+  <h1>Guías sobre multas de tráfico</h1>
+  <p class="lead">Respuestas claras a las dudas más frecuentes, con el artículo de la ley que lo fija. Redactadas por ${esc(site.abogado)}, abogado en ${esc(dir.localidad)}.</p>
+</div></section>
+<section class="sec"><div class="wrap narrow"><ul class="guide-list">${guias.map(guiaCard).join("")}</ul></div></section>
+${finalCta("¿Tiene una duda concreta sobre su multa?")}`,
+}));
+
+for (const g of guias) {
+  const path = `/guias/${g.slug}`;
+  const serv = servicios.find((s) => s.slug === g.servicio);
+  const otras = guias.filter((x) => x.slug !== g.slug);
+  write(path, layout({
+    path,
+    title: `${g.titulo} | ${site.despacho}`,
+    description: g.description,
+    jsonld: [
+      { "@context": "https://schema.org", "@type": "Article", headline: g.titulo, description: g.description, author: autorLd, publisher: { "@type": "LegalService", name: site.despacho, url: site.url + "/" }, inLanguage: "es-ES", dateModified: "2026-12-16", mainEntityOfPage: `${site.url}${path}/` },
+      faqLd(g.faq),
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: site.url + "/" },
+        { "@type": "ListItem", position: 2, name: "Guías", item: site.url + "/guias/" },
+        { "@type": "ListItem", position: 3, name: g.corto, item: `${site.url}${path}/` } ] },
+    ],
+    body: `
+<section class="page-hero"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/guias/">Guías</a><span aria-hidden="true">/</span><span>${esc(g.corto)}</span></nav>
+  <h1>${esc(g.titulo)}</h1>
+  <p class="byline">Por ${esc(site.abogado)}, abogado · Actualizado el ${fechaGuias}</p>
+</div></section>
+<section class="sec"><div class="wrap narrow guide">
+  <div class="answer"><p class="answer-h">${I("check")} Respuesta corta</p><p>${g.respuesta}</p></div>
+  ${g.cuerpo}
+  ${serv ? `<aside class="guide-cta"><p><strong>${esc(serv.titulo)}</strong> · ${esc(precioTxt(serv))} (orientativo)</p><p>${esc(serv.resumen)}</p><p><a class="btn btn-primary" href="/${serv.slug}/">Ver el servicio</a> <a class="btn btn-line" href="/analizar-multa/">Analizar mi multa gratis</a></p></aside>` : ""}
+  <h2>Fuentes</h2>
+  <ul class="small">${g.fuentes.map((k) => `<li>${fuenteHtml(k)}</li>`).join("")}</ul>
+  <p class="small muted">Textos consolidados del BOE consultados el ${fechaGuias}. Información general, que no sustituye al estudio de su caso: algunas comunidades autónomas y ayuntamientos aplican normas propias, y la normativa puede cambiar.</p>
+</div></section>
+${faqBlock(g.faq)}
+<section class="sec"><div class="wrap narrow"><h2>Otras guías</h2><ul class="guide-list">${otras.map(guiaCard).join("")}</ul></div></section>
+${finalCta("¿Quiere que revisemos su caso?")}`,
+  }));
+}
+
 // ------------------------------------------------------------------ ANALIZADOR IA
 if (site.asistenteIA) write("/analizar-multa", layout({
   path: "/analizar-multa",
@@ -662,8 +721,9 @@ writeFileSync(join(OUT, "llms.txt"), `# ${site.despacho} · ${site.marca}
 ## Servicios y precios orientativos (IVA no incluido)
 ${servicios.map((s) => `- [${s.titulo}](${site.url}/${s.slug}/): ${s.resumen} Precio: ${precioTxt(s)}.`).join("\n")}
 
-## Plazos
+## Plazos y guías
 - [Plazos para recurrir una multa](${site.url}/plazos-multas/)
+${guias.map((g) => `- [${g.titulo}](${site.url}/guias/${g.slug}/): ${g.description}`).join("\n")}
 
 ## Contacto
 - Teléfono y WhatsApp: ${site.telefono}

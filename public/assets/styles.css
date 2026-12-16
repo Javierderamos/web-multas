@@ -334,6 +334,28 @@ p { margin: 0 0 1em; }
 .btn-wa .ico, .dock a:nth-child(2) .ico { fill: currentColor; stroke: none; }
 
 /* ----------------------------------------------------------- movimiento (único y discreto) */
+
+/* Guías */
+.byline { margin-top: 14px; font-size: .92rem; }
+.guide h2 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.55rem); margin-top: 2em; }
+.guide p, .guide li { max-width: 70ch; }
+.guide ul, .guide ol { padding-left: 1.25em; }
+.guide li { margin-bottom: .5em; }
+.answer { border-left: 4px solid var(--indigo); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 0 0 8px; }
+.answer-h { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; font: 700 .85rem/1.2 var(--f-head); letter-spacing: .06em; text-transform: uppercase; color: var(--indigo); }
+.answer p:last-child { margin-bottom: 0; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+.guide table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.guide th { color: var(--ink); background: var(--paper); font-family: var(--f-head); }
+.guide-cta { margin: 2.2em 0 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); }
+.guide-cta p { margin: 0 0 10px; }
+.guide-cta .btn { margin: 6px 8px 0 0; }
+.guide-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.guide-link { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px; border-bottom: 1px solid var(--line); font: 700 1.05rem/1.4 var(--f-head); color: var(--ink); text-decoration: none; }
+.guide-link:hover { color: var(--indigo); }
+.guide-link .ico { flex: none; color: var(--indigo); }
+
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
   .js [data-reveal].in { opacity: 1; transform: none; }

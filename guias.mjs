@@ -1,0 +1,246 @@
+// Guías prácticas. Cada dato legal se comprobó en el BOE consolidado el 16/12/2026.
+// Para añadir una guía: copie un bloque, cambie el slug y revise las fuentes.
+
+const BOE = {
+  ltsv: { t: "Real Decreto Legislativo 6/2015, texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial", id: "BOE-A-2015-11722" },
+  ljca: { t: "Ley 29/1998, reguladora de la Jurisdicción Contencioso-administrativa", id: "BOE-A-1998-16718" },
+  lpac: { t: "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas", id: "BOE-A-2015-10565" },
+  ict: { t: "Orden ICT/155/2020, por la que se regula el control metrológico del Estado de determinados instrumentos de medida (anexo de cinemómetros)", id: "BOE-A-2020-2573" },
+  cp: { t: "Ley Orgánica 10/1995, del Código Penal", id: "BOE-A-1995-25444" },
+  lecrim: { t: "Ley de Enjuiciamiento Criminal", id: "BOE-A-1882-6036" },
+  rgc: { t: "Real Decreto 1428/2003, Reglamento General de Circulación", id: "BOE-A-2003-23514" },
+};
+
+export const fechaGuias = "16 de diciembre de 2026";
+
+export const guias = [
+  {
+    slug: "plazo-recurrir-multa-dgt",
+    titulo: "¿Cuánto tiempo tengo para recurrir una multa de la DGT?",
+    corto: "Plazo para recurrir una multa de la DGT",
+    description: "20 días naturales para alegar o pagar con el 50 %, un mes para la reposición y dos meses para el contencioso. Qué ocurre si no hace nada y cuándo prescribe la multa.",
+    respuesta: "Tiene <strong>20 días naturales</strong>, contados desde el día siguiente a la notificación de la denuncia, para presentar alegaciones o para pagar con un <strong>50 % de descuento</strong>. Si después le llega una resolución sancionadora, dispone de <strong>un mes</strong> para el recurso de reposición o de <strong>dos meses</strong> para ir directamente al contencioso-administrativo.",
+    servicio: "recurrir-multa",
+    fuentes: ["ltsv", "lpac", "ljca"],
+    cuerpo: `
+<h2>1. Al recibir la denuncia: 20 días naturales</h2>
+<p>Desde el día siguiente a la notificación de la denuncia tiene <strong>20 días naturales</strong> para elegir entre dos caminos (arts. 94 y 95.1 de la Ley de Tráfico):</p>
+<ul>
+  <li><strong>Presentar alegaciones</strong> y aportar o proponer las pruebas que le interesen.</li>
+  <li><strong>Pagar con una reducción del 50 %.</strong> Pagar tiene consecuencias: renuncia a las alegaciones (si las presenta, se tienen por no presentadas), el procedimiento termina ese día y la sanción queda firme. Solo podría recurrirla ante los tribunales.</li>
+</ul>
+<p>«Días naturales» significa que cuentan también sábados, domingos y festivos. Si el último día cae en inhábil, el plazo se prorroga al primer día hábil siguiente (art. 30.5 de la Ley 39/2015).</p>
+
+<h2>2. Si no hace nada en esos 20 días</h2>
+<p>En muchos casos la propia denuncia pasa a valer como resolución sancionadora y la multa puede cobrarse a los <strong>30 días naturales</strong> desde su notificación (art. 95.4). Ocurre con:</p>
+<ul>
+  <li>las infracciones leves;</li>
+  <li>las graves que no quitan puntos y no se notificaron en el acto;</li>
+  <li>las graves y muy graves que se notificaron en el acto, quiten puntos o no.</li>
+</ul>
+<p>Por eso no conviene dejar pasar el plazo pensando que «ya llegará otra carta».</p>
+
+<h2>3. Contra la resolución sancionadora: un mes o dos meses</h2>
+<ul>
+  <li><strong>Recurso de reposición:</strong> es voluntario y se presenta en el plazo de <strong>un mes</strong> desde el día siguiente a la notificación de la resolución, ante el mismo órgano que la dictó (art. 96.2). Si no le contestan en un mes, se entiende desestimado (art. 96.5). Presentarlo no paraliza el cobro de la multa (art. 96.3).</li>
+  <li><strong>Recurso contencioso-administrativo:</strong> <strong>dos meses</strong> desde el día siguiente a la notificación de la resolución o de la desestimación expresa de la reposición (art. 46 de la Ley 29/1998). Si pagó con descuento, el plazo empieza al día siguiente del pago (art. 94.e).</li>
+</ul>
+
+<h2>4. Prescripción y caducidad</h2>
+<ul>
+  <li><strong>Prescripción de la infracción:</strong> tres meses para las leves y seis meses para las graves y muy graves, desde el día de los hechos. Se interrumpe, entre otras cosas, con la notificación de la denuncia (art. 112.1 y 2).</li>
+  <li><strong>Caducidad del procedimiento:</strong> si pasa un año desde que se inició sin resolución sancionadora, el expediente caduca y debe archivarse (art. 112.3).</li>
+  <li><strong>Prescripción de la multa ya impuesta:</strong> cuatro años desde que es firme en vía administrativa (art. 112.4).</li>
+</ul>
+
+<h2>Qué hacer ahora</h2>
+<ol>
+  <li>Busque la <strong>fecha de notificación</strong>: en papel, la del acuse de recibo; en la DEV, la del acceso o la del rechazo (vea la guía sobre la DEV).</li>
+  <li>Cuente 20 días naturales desde el día siguiente.</li>
+  <li>Antes de pagar, valore si hay motivos para alegar: una vez pagada con descuento, ya no se puede alegar.</li>
+</ol>
+<p class="muted small">Algunas comunidades autónomas con competencias en tráfico y los ayuntamientos pueden aplicar normas propias (art. 96.6). Compruebe siempre los plazos que figuran en su notificación.</p>`,
+    faq: [
+      { q: "¿Los 20 días son hábiles o naturales?", a: "Naturales: cuentan sábados, domingos y festivos. Si el último día es inhábil, el plazo se prorroga al primer día hábil siguiente." },
+      { q: "Si pago con el 50 % de descuento, ¿puedo recurrir después?", a: "Ya no puede presentar alegaciones. Solo quedaría el recurso contencioso-administrativo, en el plazo de dos meses desde el día siguiente al pago." },
+      { q: "¿Cuándo prescribe una multa de tráfico?", a: "La infracción prescribe a los tres meses si es leve y a los seis meses si es grave o muy grave, salvo que se interrumpa, por ejemplo, con la notificación de la denuncia. La multa ya firme prescribe a los cuatro años." },
+    ],
+  },
+
+  {
+    slug: "multa-dev-no-abierta",
+    titulo: "Me ha llegado una multa a la DEV y no la abrí: ¿qué hago?",
+    corto: "Multa en la DEV sin abrir",
+    description: "Si no abre una notificación de la Dirección Electrónica Vial en 10 días naturales, se entiende rechazada y el procedimiento sigue. Qué significa y qué puede hacer todavía.",
+    respuesta: "Si pasan <strong>10 días naturales</strong> sin abrir una notificación en la Dirección Electrónica Vial (DEV), se entiende <strong>rechazada</strong>, el trámite se da por hecho y el procedimiento continúa. Los plazos para alegar o pagar con descuento empiezan a correr igual, así que entre cuanto antes y compruebe las fechas.",
+    servicio: "recurrir-multa",
+    fuentes: ["ltsv"],
+    cuerpo: `
+<h2>Qué es la DEV y por qué importa</h2>
+<p>La Dirección Electrónica Vial es el buzón electrónico de la DGT. Las administraciones notifican en ella las denuncias que no se entregan en el acto y el resto de notificaciones del procedimiento sancionador. Solo si usted no tiene DEV se notifica en papel, en el domicilio que haya indicado o en el que figure en la DGT (art. 90.1 de la Ley de Tráfico).</p>
+
+<h2>Qué pasa si no la abre</h2>
+<p>La notificación se entiende hecha cuando usted accede a su contenido. Pero si consta que llegó a su DEV y pasan <strong>10 días naturales sin abrirla</strong>, se considera <strong>rechazada</strong>: se deja constancia en el expediente, el trámite se tiene por efectuado y el procedimiento sigue adelante (art. 90.2).</p>
+<p>A efectos prácticos, no abrir la notificación no detiene nada: la multa sigue su curso como si la hubiera recibido.</p>
+<p>La ley prevé una excepción: que se compruebe, de oficio o a petición suya, que le fue <strong>técnica o materialmente imposible</strong> acceder (art. 90.2). Si es su caso, conviene reunir pruebas cuanto antes.</p>
+
+<h2>Qué puede hacer todavía</h2>
+<ol>
+  <li><strong>Entre en la DEV</strong> (sede electrónica de la DGT, con Cl@ve o certificado digital) y anote dos fechas: cuándo se puso la notificación a su disposición y cuándo se dio por rechazada o la abrió.</li>
+  <li><strong>Calcule los 20 días naturales</strong> para alegar o pagar con el 50 % de descuento (arts. 94 y 95). Si todavía está en plazo, aún puede elegir.</li>
+  <li><strong>Si ya pasaron los 20 días,</strong> en muchos casos la denuncia vale ya como resolución sancionadora (art. 95.4). Todavía pueden quedar recursos, pero el margen es corto: consulte cuanto antes.</li>
+  <li><strong>Revise si hay más notificaciones</strong> pendientes en la DEV. Suele haber más de una.</li>
+</ol>
+
+<h2>Para que no vuelva a pasar</h2>
+<ul>
+  <li>Active los avisos por correo electrónico o SMS en la DEV, o en la app miDGT.</li>
+  <li>Revise la DEV al menos una vez por semana.</li>
+  <li>Si es una empresa, designe quién la revisa y con qué frecuencia.</li>
+</ul>`,
+    faq: [
+      { q: "¿Cuántos días tengo para abrir una notificación de la DEV?", a: "Diez días naturales desde que llega a su DEV. Si no la abre en ese tiempo, se entiende rechazada y el procedimiento continúa." },
+      { q: "Si se da por rechazada, ¿puedo pagar todavía con el 50 % de descuento?", a: "Depende de las fechas. Calcule el plazo de 20 días naturales desde la notificación. Si sigue dentro, puede pagar con descuento o alegar. Si no está seguro, consulte antes de pagar." },
+      { q: "No pude acceder a la DEV por un problema técnico. ¿Qué hago?", a: "La ley permite acreditar que hubo una imposibilidad técnica o material de acceso. Guarde capturas, correos o cualquier prueba del fallo y consulte a un abogado cuanto antes." },
+    ],
+  },
+
+  {
+    slug: "margen-error-radar",
+    titulo: "Multa de radar: qué margen de error se aplica",
+    corto: "Margen de error del radar",
+    description: "Márgenes de error de los radares según la Orden ICT/155/2020: 5 km/h o 5 % en radares fijos y estáticos, 7 km/h o 7 % en móviles. Ejemplo práctico y qué revisar en su multa.",
+    respuesta: "La Orden ICT/155/2020 fija el <strong>error máximo permitido</strong> de los radares en la verificación periódica (en tráfico real): <strong>±5 km/h hasta 100 km/h y ±5 % por encima</strong> en radares fijos y estáticos, y <strong>±7 km/h hasta 100 km/h y ±7 % por encima</strong> en radares móviles instalados en vehículos. Los radares deben verificarse <strong>cada año</strong>.",
+    servicio: "multas-velocidad-radar",
+    fuentes: ["ict", "ltsv", "cp"],
+    cuerpo: `
+<h2>Qué dice la norma</h2>
+<p>Los radares (en la norma, «cinemómetros») están sometidos al control metrológico del Estado. Según el anexo de cinemómetros de la Orden ICT/155/2020, deben pasar una <strong>verificación periódica cada año</strong>, y en ella no pueden superar estos errores:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tipo de radar</th><th>Hasta 100 km/h</th><th>Más de 100 km/h</th></tr></thead>
+  <tbody>
+    <tr><td>Fijo (en cabina o pórtico) o estático (trípode o vehículo parado)</td><td>± 5 km/h</td><td>± 5 %</td></tr>
+    <tr><td>Móvil (en un vehículo en marcha)</td><td>± 7 km/h</td><td>± 7 %</td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Valores de la tabla 2 del apéndice I del anexo (ensayos en carretera, con tráfico real). Los radares de tramo y los instalados en aeronaves tienen márgenes propios, los de la evaluación de la conformidad.</p>
+
+<h2>Un ejemplo</h2>
+<p>Vía limitada a 120 km/h y un radar fijo que mide 130 km/h. Como la velocidad es superior a 100 km/h, el margen es del 5 %: 130 × 0,05 = 6,5 km/h. La velocidad que debería considerarse es <strong>123,5 km/h</strong>.</p>
+<p>Ese dato importa porque <strong>la multa y los puntos dependen del exceso</strong> sobre el límite, según la tabla del anexo IV de la Ley de Tráfico (art. 80.1). Unos pocos km/h pueden cambiar de tramo la sanción.</p>
+<p>La norma fija el error máximo del aparato. En la práctica, la denuncia suele indicar la velocidad medida y la corregida tras aplicar el margen. Si la suya no lo refleja, es un punto que conviene revisar.</p>
+
+<h2>Qué revisar en su multa de radar</h2>
+<ul>
+  <li><strong>La verificación periódica:</strong> el radar debe tener vigente la verificación anual en la fecha de la multa. Puede pedirse el certificado.</li>
+  <li><strong>El tipo de radar:</strong> fijo, estático o móvil, porque cambia el margen aplicable.</li>
+  <li><strong>La velocidad corregida:</strong> que se haya descontado el margen correcto.</li>
+  <li><strong>La fotografía:</strong> debe identificar sin dudas el vehículo cuya velocidad se mide. Si el radar funciona sin operador y no puede seguir el vehículo durante toda la medición, se exigen al menos dos fotografías: una general y otra de la matrícula (apartado 1.10 del apéndice I).</li>
+  <li><strong>Varios vehículos en la imagen:</strong> si entraron a la vez en el campo de medida, el radar no debe dar lectura salvo que pueda identificar sin error a cada uno (apartado 1.12).</li>
+</ul>
+
+<h2>Cuando el exceso es delito</h2>
+<p>Superar el límite en más de <strong>60 km/h en vía urbana</strong> o en más de <strong>80 km/h en vía interurbana</strong> ya no es una multa administrativa, sino un delito (art. 379.1 del Código Penal). Se castiga con prisión de tres a seis meses o multa o trabajos en beneficio de la comunidad, y siempre con la retirada del permiso de más de uno y hasta cuatro años. En ese caso, consulte a un abogado antes de declarar.</p>`,
+    faq: [
+      { q: "¿Qué margen de error tiene un radar fijo?", a: "En la verificación periódica, más o menos 5 km/h hasta 100 km/h y más o menos el 5 % por encima de 100 km/h (Orden ICT/155/2020)." },
+      { q: "¿Y un radar móvil instalado en un coche?", a: "Más o menos 7 km/h hasta 100 km/h y más o menos el 7 % por encima de 100 km/h." },
+      { q: "¿Cada cuánto se verifica un radar?", a: "La Orden ICT/155/2020 fija un plazo de verificación periódica de un año." },
+    ],
+  },
+
+  {
+    slug: "alcoholemia-juicio-rapido-illescas-toledo",
+    titulo: "Alcoholemia en Illescas o Toledo: qué pasa en el juicio rápido",
+    corto: "Alcoholemia y juicio rápido",
+    description: "Tasas de alcohol que son multa y las que son delito, cómo es el juicio rápido en el juzgado de guardia, la conformidad con reducción de un tercio de la pena y qué hacer si le citan.",
+    respuesta: "Si da <strong>más de 0,60 mg/l en aire espirado</strong> (o más de 1,2 g/l en sangre), es <strong>delito</strong> (art. 379.2 del Código Penal). Lo normal es que le citen ante el <strong>juzgado de guardia</strong> del partido judicial donde ocurrió (Illescas, Toledo…) para un juicio rápido. Allí puede llegar a una <strong>conformidad</strong>, con la pena reducida en un tercio, o ir a juicio ante el juzgado de lo penal.",
+    servicio: "alcoholemia-delitos-trafico",
+    fuentes: ["cp", "lecrim", "rgc", "ltsv"],
+    cuerpo: `
+<h2>Multa o delito: las tasas</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tasa</th><th>Consecuencia</th></tr></thead>
+  <tbody>
+    <tr><td>Más de 0,25 mg/l en aire (0,5 g/l en sangre).<br><span class="small muted">Noveles (dos primeros años) y profesionales: más de 0,15 mg/l (0,3 g/l).</span></td><td>Infracción administrativa muy grave, con multa de 500 € (art. 20 del Reglamento General de Circulación y arts. 77.c y 80.1 de la Ley de Tráfico).</td></tr>
+    <tr><td>Más del doble de la tasa permitida, o reincidencia en el último año</td><td>Multa administrativa de 1.000 € (art. 80.2.a de la Ley de Tráfico).</td></tr>
+    <tr><td>Más de 0,60 mg/l en aire o 1,2 g/l en sangre</td><td><strong>Delito</strong> en todo caso (art. 379.2 del Código Penal).</td></tr>
+    <tr><td>Tasa menor, pero conducción bajo la influencia del alcohol (síntomas, forma de conducir)</td><td>También puede ser delito (art. 379.2).</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Pena del delito:</strong> prisión de tres a seis meses, o multa de seis a doce meses, o trabajos en beneficio de la comunidad de 31 a 90 días; y, en cualquier caso, <strong>retirada del permiso de más de uno y hasta cuatro años</strong>.</p>
+<p><strong>Negarse a la prueba</strong> es un delito distinto y más grave: prisión de seis meses a un año y retirada del permiso de más de uno y hasta cuatro años (art. 383 del Código Penal).</p>
+
+<h2>Sus derechos durante la prueba</h2>
+<ul>
+  <li>Si da positivo, deben hacerle una <strong>segunda prueba</strong> de contraste, y usted puede controlar que pasen al menos <strong>10 minutos</strong> entre ambas (art. 23.1 y 2 del Reglamento General de Circulación).</li>
+  <li>Puede hacer constar sus <strong>alegaciones</strong> y pedir un <strong>análisis de sangre u orina</strong> de contraste en un centro sanitario. El importe se deposita y se le devuelve si el resultado es negativo (art. 23.3 y 4).</li>
+</ul>
+
+<h2>El juicio rápido, paso a paso</h2>
+<p>Los delitos contra la seguridad del tráfico se tramitan como <strong>juicio rápido</strong> cuando hay atestado policial y la persona queda detenida o citada ante el juzgado de guardia (art. 795.1.2ª.e de la Ley de Enjuiciamiento Criminal).</p>
+<ol>
+  <li><strong>Citación.</strong> La policía o la Guardia Civil le entrega una citación para el juzgado de guardia del partido judicial donde ocurrieron los hechos: Illescas, Toledo u otro. Desde la reforma de la Ley Orgánica 1/2025, los juzgados se integran en los Tribunales de Instancia; en la citación figura el nombre exacto.</li>
+  <li><strong>En el juzgado de guardia.</strong> Declara asistido por abogado y el fiscal formula acusación.</li>
+  <li><strong>Conformidad.</strong> Si acepta los hechos y la pena, el juez dicta sentencia en el acto con la <strong>pena reducida en un tercio</strong>, aunque quede por debajo del mínimo legal (art. 801 de la Ley de Enjuiciamiento Criminal). Se exige, entre otros requisitos, que la pena de prisión pedida, reducida en un tercio, no supere los dos años.</li>
+  <li><strong>Sin conformidad.</strong> Se señala juicio ante el juzgado de lo penal, en principio dentro de los <strong>15 días siguientes</strong> (art. 800.3). Allí se practican las pruebas y se dicta sentencia.</li>
+</ol>
+
+<h2>Antes de ir al juzgado</h2>
+<ul>
+  <li>Lleve la citación, su DNI y el permiso de conducir.</li>
+  <li>Hable con su abogado <strong>antes</strong> de decidir sobre la conformidad: hay que revisar el atestado, los tiques del etilómetro, las horas de las pruebas y si se respetaron sus derechos.</li>
+  <li>Si conduce por trabajo, dígaselo a su abogado: influye en la estrategia sobre la retirada del permiso.</li>
+</ul>`,
+    faq: [
+      { q: "¿A partir de qué tasa es delito la alcoholemia?", a: "En todo caso, a partir de 0,60 mg/l en aire espirado o 1,2 g/l en sangre. Con una tasa menor también puede ser delito si se conduce bajo la influencia del alcohol." },
+      { q: "¿Qué ventaja tiene la conformidad en el juzgado de guardia?", a: "La pena pedida por el fiscal se reduce en un tercio y el asunto termina ese mismo día, siempre que se cumplan los requisitos del artículo 801 de la Ley de Enjuiciamiento Criminal." },
+      { q: "¿Es delito negarse a soplar?", a: "Sí. Negarse a las pruebas cuando lo requiere un agente se castiga con prisión de seis meses a un año y retirada del permiso de más de uno y hasta cuatro años (art. 383 del Código Penal)." },
+    ],
+  },
+
+  {
+    slug: "identificar-conductor-que-pasa-si-no-contesto",
+    titulo: "Me piden identificar al conductor: qué pasa si no contesto",
+    corto: "Identificar al conductor",
+    description: "El titular del vehículo debe identificar verazmente al conductor. No hacerlo es una infracción muy grave con multa del doble o el triple de la original. Cómo responder bien al requerimiento.",
+    respuesta: "Si es el titular del vehículo, está obligado a identificar <strong>verazmente</strong> al conductor, con su número de permiso, en el plazo del requerimiento (art. 11.1.a de la Ley de Tráfico). No hacerlo es una <strong>infracción muy grave</strong>, con una multa del <strong>doble</strong> de la original si esta era leve o del <strong>triple</strong> si era grave o muy grave (arts. 77.j y 80.2.b).",
+    servicio: "identificacion-conductor",
+    fuentes: ["ltsv"],
+    cuerpo: `
+<h2>La obligación del titular</h2>
+<p>El titular del vehículo debe facilitar a la Administración la identidad del conductor en el momento de la infracción. Los datos deben incluir el <strong>número del permiso o licencia de conducción</strong>. Si el conductor no figura en el Registro de Conductores de la DGT, por ejemplo con un permiso extranjero, el titular debe tener una copia de su autorización para conducir y entregarla si se la piden (art. 11.1.a de la Ley de Tráfico).</p>
+
+<h2>Qué pasa si no contesta, o contesta mal</h2>
+<p>Incumplir la obligación de identificar <strong>verazmente</strong> al conductor cuando se le ha requerido «en el plazo establecido» es una <strong>infracción muy grave</strong> (art. 77.j). La multa no es fija (art. 80.2.b):</p>
+<ul>
+  <li>el <strong>doble</strong> de la multa original, si la infracción original era leve;</li>
+  <li>el <strong>triple</strong>, si era grave o muy grave.</li>
+</ul>
+<p><strong>Ejemplo:</strong> si la infracción original era grave, con multa de 200 € (art. 80.1), no identificar al conductor puede costar <strong>600 €</strong>.</p>
+<p>Identificar a alguien que no conducía no es una salida: la ley exige que la identificación sea veraz, y dar datos falsos puede traer consecuencias más graves que la propia multa.</p>
+
+<h2>Casos especiales</h2>
+<ul>
+  <li><strong>Conductor habitual:</strong> si el titular comunicó a la DGT quién es el conductor habitual, las obligaciones pasan a ese conductor (art. 11.2).</li>
+  <li><strong>Renting o arrendamiento a largo plazo:</strong> si consta en la DGT, la obligación corresponde al arrendatario (art. 11.3).</li>
+  <li><strong>Empresas de alquiler sin conductor:</strong> pueden sustituir la copia del permiso por la copia del contrato de alquiler (art. 11.1.a).</li>
+  <li><strong>Empresas con varios conductores:</strong> conviene llevar un registro de quién usa cada vehículo y cuándo, para poder contestar a tiempo.</li>
+</ul>
+
+<h2>Cómo responder bien al requerimiento</h2>
+<ol>
+  <li>Compruebe el <strong>plazo</strong> que indica el requerimiento y no lo deje pasar.</li>
+  <li>Indique el nombre completo, el DNI o NIE, el domicilio y el <strong>número de permiso</strong> del conductor.</li>
+  <li>Guarde el justificante de la presentación.</li>
+  <li>La multa original se tramitará después contra el conductor identificado, que tendrá sus propios plazos para alegar o pagar con descuento.</li>
+</ol>
+<p>Si no sabe con certeza quién conducía, consulte antes de contestar: hay que analizar el caso concreto.</p>`,
+    faq: [
+      { q: "¿Es obligatorio identificar al conductor?", a: "Sí. El titular del vehículo debe identificar verazmente al conductor, con su número de permiso, cuando la Administración se lo requiere (art. 11.1.a de la Ley de Tráfico)." },
+      { q: "¿Cuánto es la multa por no identificar al conductor?", a: "El doble de la multa original si la infracción era leve, y el triple si era grave o muy grave (art. 80.2.b). Por ejemplo, 600 € si la original era una infracción grave de 200 €." },
+      { q: "¿Puedo identificar a un familiar aunque no condujera?", a: "No. La identificación debe ser veraz. Dar datos falsos supone incumplir la obligación y puede tener consecuencias más graves." },
+    ],
+  },
+];
+
+export const fuenteHtml = (k) => `${BOE[k].t} (<a href="https://www.boe.es/buscar/act.php?id=${BOE[k].id}" target="_blank" rel="noopener">${BOE[k].id}</a>)`;
