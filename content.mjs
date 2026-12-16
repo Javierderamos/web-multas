@@ -41,9 +41,9 @@ export const servicios = [
     icono: "documento",
     titulo: "Alegaciones a una multa",
     corto: "Alegaciones",
-    precio: 200,
+    precio: 150,
     h1: "Recurrir una multa de tráfico: alegaciones",
-    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos. Revisión de la denuncia, plazos y pruebas. Precio orientativo: 200 € + IVA. Abogado en Illescas (Toledo).",
+    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos. Revisión de la denuncia, plazos y pruebas. Precio orientativo: 150 € + IVA. Abogado en Illescas (Toledo).",
     resumen: "Revisión de la denuncia y escrito de alegaciones dentro de los 20 días naturales.",
     intro: [
       "Una multa no es firme mientras no termina el procedimiento. Las alegaciones son el primer momento para defenderse: se presentan en los 20 días naturales siguientes a la notificación de la denuncia y permiten pedir las pruebas en que se apoya.",
@@ -64,7 +64,7 @@ export const servicios = [
     faq: [
       { q: "¿Qué pierdo si pago con el 50 % de descuento?", a: "Si paga en los 20 días naturales, el procedimiento termina: renuncia a presentar alegaciones y la sanción queda firme en vía administrativa (art. 94 de la Ley de Tráfico). Solo cabría recurso contencioso-administrativo." },
       { q: "¿Y si no hago nada?", a: "En las infracciones leves, en las graves sin puntos no notificadas en el acto y en las graves y muy graves notificadas en el acto, si no alega ni paga en 20 días naturales la denuncia vale como resolución y la sanción se puede ejecutar a los 30 días naturales de la notificación (art. 95.4)." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 200 € más IVA por el escrito de alegaciones. Antes de contratar revisamos la multa para comprobar si tiene sentido recurrirla." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA por el escrito de alegaciones. Antes de contratar revisamos la multa para comprobar si tiene sentido recurrirla." },
     ],
   },
   {
@@ -72,9 +72,9 @@ export const servicios = [
     icono: "coche",
     titulo: "Identificación del conductor",
     corto: "Identificación",
-    precio: 200,
+    precio: 150,
     h1: "Requerimiento de identificación del conductor",
-    meta: "Le requieren para identificar al conductor o le han multado por no hacerlo (doble o triple de la multa). Abogado de multas en Illescas. Precio orientativo: 200 € + IVA.",
+    meta: "Le requieren para identificar al conductor o le han multado por no hacerlo (doble o triple de la multa). Abogado de multas en Illescas. Precio orientativo: 150 € + IVA.",
     resumen: "Respuesta al requerimiento o defensa frente a la multa por no identificar.",
     intro: [
       "Cuando la multa se capta sin detener el vehículo, la Administración requiere al titular para que identifique a quien conducía. El titular está obligado a facilitar sus datos, incluido el número de permiso (art. 11 de la Ley de Tráfico).",
@@ -93,7 +93,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿Qué es el conductor habitual?", a: "El titular puede comunicar a la DGT quién es el conductor habitual del vehículo. En ese caso las obligaciones de identificación pasan a esa persona (art. 11.2 de la Ley de Tráfico)." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 200 € más IVA. El precio definitivo se confirma por escrito antes de empezar." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA. El precio definitivo se confirma por escrito antes de empezar." },
     ],
   },
   {
