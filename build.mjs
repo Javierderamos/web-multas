@@ -74,12 +74,6 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="urgbar" role="region" aria-label="Teléfono de urgencias">
-  <div class="wrap urgbar-in">
-    <span class="urgbar-txt"><strong>¿Detenido o citado a juicio rápido<span class="urgbar-long"> por un delito de tráfico</span>?</strong></span>
-    <a class="urgbar-tel" href="tel:${site.telefonoE164}">${I("telefono")} Urgencias: ${esc(site.telefono)}</a>
-  </div>
-</div>
 <div class="topbar">
   <div class="wrap topbar-in">
     <ul class="topbar-info">
@@ -109,6 +103,12 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
         ${site.asistenteIA ? `<li class="nav-cta"><a class="btn btn-primary btn-sm" href="/analizar-multa/">Analizar mi multa</a></li>` : ""}
       </ul>
     </nav>
+  </div>
+  <div class="hdr-urg">
+    <div class="wrap hdr-urg-in">
+      <span class="hdr-urg-txt"><strong>Urgencias</strong><span class="hdr-urg-long"> · detenidos y juicios rápidos por delitos de tráfico</span></span>
+      <a class="hdr-urg-tel" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>
+    </div>
   </div>
 </header>
 <main id="main">
