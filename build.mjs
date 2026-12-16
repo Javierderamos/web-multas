@@ -74,6 +74,12 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
+<div class="urgbar" role="region" aria-label="Teléfono de urgencias">
+  <div class="wrap urgbar-in">
+    <span class="urgbar-txt"><strong>¿Detenido o citado a juicio rápido<span class="urgbar-long"> por un delito de tráfico</span>?</strong></span>
+    <a class="urgbar-tel" href="tel:${site.telefonoE164}">${I("telefono")} Urgencias: ${esc(site.telefono)}</a>
+  </div>
+</div>
 <div class="topbar">
   <div class="wrap topbar-in">
     <ul class="topbar-info">
