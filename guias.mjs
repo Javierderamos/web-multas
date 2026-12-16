@@ -9,6 +9,7 @@ const BOE = {
   cp: { t: "Ley Orgánica 10/1995, del Código Penal", id: "BOE-A-1995-25444" },
   lecrim: { t: "Ley de Enjuiciamiento Criminal", id: "BOE-A-1882-6036" },
   rgc: { t: "Real Decreto 1428/2003, Reglamento General de Circulación", id: "BOE-A-2003-23514" },
+  stc52: { t: "Sentencia del Tribunal Constitucional 52/2014, de 10 de abril (Pleno), FJ 5", id: "BOE-A-2014-4822", url: "https://hj.tribunalconstitucional.es/es/Resolucion/Show/23903" },
 };
 
 export const fechaGuias = "16 de diciembre de 2026";
@@ -21,7 +22,7 @@ export const guias = [
     description: "20 días naturales para alegar o pagar con el 50 %, un mes para la reposición y dos meses para el contencioso. Qué ocurre si no hace nada y cuándo prescribe la multa.",
     respuesta: "Tiene <strong>20 días naturales</strong>, contados desde el día siguiente a la notificación de la denuncia, para presentar alegaciones o para pagar con un <strong>50 % de descuento</strong>. Si después le llega una resolución sancionadora, dispone de <strong>un mes</strong> para el recurso de reposición o de <strong>dos meses</strong> para ir directamente al contencioso-administrativo.",
     servicio: "recurrir-multa",
-    fuentes: ["ltsv", "lpac", "ljca"],
+    fuentes: ["ltsv", "lpac", "ljca", "stc52"],
     cuerpo: `
 <h2>1. Al recibir la denuncia: 20 días naturales</h2>
 <p>Desde el día siguiente a la notificación de la denuncia tiene <strong>20 días naturales</strong> para elegir entre dos caminos (arts. 94 y 95.1 de la Ley de Tráfico):</p>
@@ -44,6 +45,7 @@ export const guias = [
 <ul>
   <li><strong>Recurso de reposición:</strong> es voluntario y se presenta en el plazo de <strong>un mes</strong> desde el día siguiente a la notificación de la resolución, ante el mismo órgano que la dictó (art. 96.2). Si no le contestan en un mes, se entiende desestimado (art. 96.5). Presentarlo no paraliza el cobro de la multa (art. 96.3).</li>
   <li><strong>Recurso contencioso-administrativo:</strong> <strong>dos meses</strong> desde el día siguiente a la notificación de la resolución o de la desestimación expresa de la reposición (art. 46 de la Ley 29/1998). Si pagó con descuento, el plazo empieza al día siguiente del pago (art. 94.e).</li>
+  <li><strong>Si la reposición se desestima por silencio:</strong> no se aplica el plazo de seis meses que menciona el art. 46.1 de la Ley 29/1998. El Tribunal Constitucional declaró que la impugnación de las desestimaciones por silencio no está sujeta a ese plazo de caducidad (STC 52/2014, de 10 de abril, FJ 5), porque la Administración sigue obligada a resolver. Si más adelante le notifican una resolución expresa, cuente los dos meses desde esa notificación.</li>
 </ul>
 
 <h2>4. Prescripción y caducidad</h2>
@@ -62,6 +64,7 @@ export const guias = [
 <p class="muted small">Algunas comunidades autónomas con competencias en tráfico y los ayuntamientos pueden aplicar normas propias (art. 96.6). Compruebe siempre los plazos que figuran en su notificación.</p>`,
     faq: [
       { q: "¿Los 20 días son hábiles o naturales?", a: "Naturales: cuentan sábados, domingos y festivos. Si el último día es inhábil, el plazo se prorroga al primer día hábil siguiente." },
+      { q: "Si no contestan a mi recurso de reposición, ¿tengo seis meses para ir al juzgado?", a: "No hay ese límite. Pasado un mes sin respuesta, el recurso se entiende desestimado (art. 96.5 de la Ley de Tráfico) y puede acudir al contencioso. Según la STC 52/2014 (FJ 5), las desestimaciones por silencio no están sujetas al plazo de caducidad de seis meses del art. 46.1 de la Ley 29/1998. Si después llega una resolución expresa, cuente dos meses desde su notificación." },
       { q: "Si pago con el 50 % de descuento, ¿puedo recurrir después?", a: "Ya no puede presentar alegaciones. Solo quedaría el recurso contencioso-administrativo, en el plazo de dos meses desde el día siguiente al pago." },
       { q: "¿Cuándo prescribe una multa de tráfico?", a: "La infracción prescribe a los tres meses si es leve y a los seis meses si es grave o muy grave, salvo que se interrumpa, por ejemplo, con la notificación de la denuncia. La multa ya firme prescribe a los cuatro años." },
     ],
@@ -243,4 +246,6 @@ export const guias = [
   },
 ];
 
-export const fuenteHtml = (k) => `${BOE[k].t} (<a href="https://www.boe.es/buscar/act.php?id=${BOE[k].id}" target="_blank" rel="noopener">${BOE[k].id}</a>)`;
+export const fuenteHtml = (k) => BOE[k].url
+  ? `${BOE[k].t} (<a href="${BOE[k].url}" target="_blank" rel="noopener">Tribunal Constitucional</a> · <a href="https://www.boe.es/buscar/doc.php?id=${BOE[k].id}" target="_blank" rel="noopener">${BOE[k].id}</a>)`
+  : `${BOE[k].t} (<a href="https://www.boe.es/buscar/act.php?id=${BOE[k].id}" target="_blank" rel="noopener">${BOE[k].id}</a>)`;

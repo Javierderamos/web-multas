@@ -14,7 +14,7 @@ export const plazos = [
   { id: "pago", dias: "20 días naturales", titulo: "Pagar con el 50 % o presentar alegaciones", texto: "Si paga en este plazo, la multa se reduce a la mitad, pero renuncia a alegar y la sanción queda firme. Si no está de acuerdo, es el momento de alegar y pedir pruebas.", art: "Arts. 94 y 95 LSV" },
   { id: "resol", dias: "Hasta 1 año", titulo: "Resolución sancionadora", texto: "Si en un año desde que se inició el procedimiento no hay resolución, caduca y se archiva. Si no alegó ni pagó, la denuncia puede valer como resolución en los casos que prevé la ley.", art: "Arts. 95.4 y 112.3 LSV" },
   { id: "repo", dias: "1 mes", titulo: "Recurso de reposición", texto: "Es potestativo y se presenta ante el mismo órgano que sancionó. Si no contestan en un mes, se entiende desestimado.", art: "Art. 96 LSV" },
-  { id: "conten", dias: "2 meses", titulo: "Recurso contencioso-administrativo", texto: "Ante el juzgado, desde la notificación de la resolución que agota la vía administrativa. Si la desestimación es por silencio, el plazo es de seis meses.", art: "Art. 46 LJCA" },
+  { id: "conten", dias: "2 meses", titulo: "Recurso contencioso-administrativo", texto: "Ante el juzgado, desde la notificación de la resolución que agota la vía administrativa. Si la reposición se desestima por silencio, no corre el plazo de seis meses: según el Tribunal Constitucional, esas desestimaciones no están sujetas a plazo de caducidad.", art: "Art. 46 LJCA · STC 52/2014, FJ 5" },
   { id: "apremio", dias: "15 días naturales", titulo: "Pago tras la firmeza o apremio", texto: "Firme la sanción, hay 15 días naturales para pagar. Después empieza la vía de apremio, con recargos y posibles embargos.", art: "Art. 110 LSV" },
 ];
 

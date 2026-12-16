@@ -567,7 +567,7 @@ if (site.asistenteIA) write("/analizar-multa", layout({
     </label>
     <label>Fecha en que la recibió<input type="date" name="fecha"></label>
     <label>Cuéntenos lo ocurrido *<textarea name="relato" rows="6" required maxlength="4000" placeholder="Qué pasó, dónde, si conducía usted y qué le preocupa. Sin nombres ni datos personales."></textarea></label>
-    <label class="file">Foto de la multa (opcional)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"><span class="file-hint">JPG, PNG o WebP. Se reduce en su móvil antes de enviarse.</span></label>
+    <label class="file">Foto de la multa (opcional)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"><span class="file-hint">JPG, PNG o WebP. La foto se reduce de tamaño en su móvil, pero <strong>sí se envía</strong>: llega a nuestro servidor y al servicio de inteligencia artificial que la analiza. No la guardamos. Tape antes su nombre, DNI y dirección.</span></label>
     <label class="check"><input type="checkbox" name="rgpd" required> <span>Entiendo que es una orientación automatizada y acepto la <a href="/privacidad/" target="_blank">política de privacidad</a>. *</span></label>
     <button class="btn btn-primary" type="submit">${I("lista")} Analizar mi multa</button>
     <p class="form-msg" role="status" aria-live="polite"></p>
