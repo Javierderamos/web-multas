@@ -12,7 +12,7 @@ const BOE = {
   stc52: { t: "Sentencia del Tribunal Constitucional 52/2014, de 10 de abril (Pleno), FJ 5", id: "BOE-A-2014-4822", url: "https://hj.tribunalconstitucional.es/es/Resolucion/Show/23903" },
 };
 
-export const fechaGuias = "16 de diciembre de 2026";
+export const fechaGuias = "17 de diciembre de 2026";
 
 export const guias = [
   {
@@ -244,6 +244,52 @@ export const guias = [
       { q: "¿Puedo identificar a un familiar aunque no condujera?", a: "No. La identificación debe ser veraz. Dar datos falsos supone incumplir la obligación y puede tener consecuencias más graves." },
     ],
   },
+  {
+    slug: "recuperar-puntos-carnet-cursos-plazos",
+    titulo: "Cómo recuperar los puntos del carné: dos años sin multas o un curso",
+    corto: "Recuperar puntos del carné",
+    description: "Se recuperan los 12 puntos tras dos años sin sanciones firmes con pérdida de puntos, o hasta 6 puntos con un curso de sensibilización y reeducación vial cada dos años. Requisitos y cuentas.",
+    respuesta: "Tiene dos vías (art. 65 de la Ley de Tráfico): esperar <strong>dos años</strong> sin sanciones firmes que resten puntos, y recupera los 12 del crédito inicial; o hacer un <strong>curso de sensibilización y reeducación vial</strong>, que recupera como máximo <strong>6 puntos</strong>, una sola vez cada dos años (los conductores profesionales, una vez al año).",
+    servicio: "retirada-puntos",
+    fuentes: ["ltsv"],
+    cuerpo: `
+<h2>Cuántos puntos tiene y cuándo se pierden</h2>
+<p>Se asigna un crédito inicial de <strong>doce puntos</strong>. Es de <strong>ocho</strong> si el permiso tiene una antigüedad no superior a tres años (salvo que ya tuviera otro con esa antigüedad) o si volvió a obtenerlo tras perder todos los puntos (art. 63).</p>
+<p>Los puntos se restan por cada <strong>sanción firme en vía administrativa</strong> por infracciones graves o muy graves que lleven aparejada pérdida de puntos. El descuento es automático cuando se anota la infracción en el Registro de Conductores e Infractores (art. 64). La resolución que sanciona debe indicar cuántos puntos resta y cómo conocer su saldo.</p>
+<ul>
+  <li>No se pierden más de <strong>ocho puntos</strong> por infracciones cometidas en un solo día, salvo en determinadas infracciones muy graves del art. 77, que restan el total que corresponda (art. 64.4).</li>
+  <li>Si pasa un año desde la firmeza de la sanción sin que se anote la infracción, ya no procede quitar los puntos (art. 64.5).</li>
+</ul>
+
+<h2>Primera vía: dos años sin sanciones</h2>
+<p>Si transcurren <strong>dos años</strong> sin sanción firme por infracciones que resten puntos, recupera <strong>los doce puntos</strong> del crédito inicial (art. 65.1). Quienes partían de ocho pasan a tener doce al cumplirse esos dos años (art. 65.2).</p>
+<p>Quien mantiene todos sus puntos, sin sanciones firmes, recibe además una bonificación: dos puntos durante los tres primeros años y uno durante los tres siguientes, hasta un máximo de quince (art. 63.4).</p>
+
+<h2>Segunda vía: curso de sensibilización y reeducación vial</h2>
+<p>Si ha perdido parte del crédito, puede recuperar <strong>hasta seis puntos</strong> superando con aprovechamiento un curso de sensibilización y reeducación vial. Solo se puede hacer <strong>una vez cada dos años</strong>, salvo los conductores profesionales, que pueden hacerlo una vez al año. El curso dura como máximo <strong>quince horas</strong> (art. 65.4).</p>
+<p>Los cursos los imparten centros con autorización administrativa previa (art. 62.5). Antes de pagar, compruebe que el centro está autorizado.</p>
+<p><strong>Ejemplo:</strong> si le quedan 6 puntos y supera el curso, puede recuperar hasta 6 y volver a 12.</p>
+
+<h2>Otro curso: conducción segura y eficiente</h2>
+<p>Superar los cursos de conducción segura y eficiente del anexo VIII compensa con <strong>dos puntos adicionales</strong>, hasta un máximo de quince, siempre que tenga saldo positivo y con una frecuencia máxima de un curso de cada tipo cada dos años (art. 63.5).</p>
+
+<h2>Qué ocurre si se quedan a cero</h2>
+<p>La vigencia del permiso está condicionada a que su titular no haya perdido el crédito de puntos (art. 61.3). Por eso conviene actuar antes: si le quedan pocos puntos y tiene una multa pendiente, revise si puede recurrirla antes de que la sanción sea firme.</p>
+
+<h2>Qué hacer ahora</h2>
+<ol>
+  <li>Consulte su <strong>saldo de puntos</strong> y el historial de sanciones anotadas.</li>
+  <li>Revise si alguna sanción aún no es firme: puede recurrirse.</li>
+  <li>Si necesita puntos antes de dos años, busque un centro de cursos autorizado.</li>
+  <li>Guarde el certificado del curso.</li>
+</ol>`,
+    faq: [
+      { q: "¿Cuánto tarda en recuperarse el saldo de puntos?", a: "Dos años desde la última sanción firme que restó puntos, sin nuevas sanciones con pérdida de puntos. Entonces recupera los doce puntos del crédito inicial (art. 65.1 de la Ley de Tráfico)." },
+      { q: "¿Cuántos puntos se recuperan con el curso?", a: "Como máximo seis, por una sola vez cada dos años. Los conductores profesionales pueden hacerlo una vez al año. El curso dura como máximo quince horas (art. 65.4)." },
+      { q: "¿Me quitan puntos por una multa que he recurrido?", a: "Los puntos se restan cuando la sanción es firme en vía administrativa (art. 64.1). Mientras pueda recurrirse, la anotación de la pérdida depende de que la sanción adquiera firmeza." },
+    ],
+  },
+
 ];
 
 export const fuenteHtml = (k) => BOE[k].url
