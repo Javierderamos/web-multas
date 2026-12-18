@@ -353,7 +353,7 @@ const finalCta = (titulo = "¿Le ha llegado una multa?") => `
 write("/", layout({
   path: "/",
   title: `Abogado para recurrir multas de tráfico | ${site.despacho}`,
-  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 150 € + IVA (precio orientativo), identificación del conductor, reposición, apremio y alcoholemias. Abogado colegiado en Illescas (Toledo) desde ${site.desde}.`,
+  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 150 € + IVA, reposición, apremio y alcoholemias. Abogado en Illescas (Toledo).`,
   jsonld: [orgLd, faqLd(servicios[0].faq)],
   body: `
 <section class="hero">
@@ -393,7 +393,7 @@ ${finalCta()}`,
 write("/servicios", layout({
   path: "/servicios",
   title: `Servicios y precios para recurrir multas | ${site.despacho}`,
-  description: "Precios orientativos para recurrir multas: alegaciones 150 €, identificación del conductor 150 €, radar 200 €, reposición 250 €, apremio 300 € y defensa penal de 1.000 € a 1.500 € según la fase (IVA no incluido).",
+  description: "Precios orientativos para recurrir multas: alegaciones 150 €, radar 200 €, reposición 250 €, apremio 300 € y defensa penal desde 1.000 € (IVA no incluido).",
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap">
@@ -463,7 +463,7 @@ ${faqBlock(s.faq)}
 write("/plazos-multas", layout({
   path: "/plazos-multas",
   title: `Plazos para recurrir una multa de tráfico | ${site.despacho}`,
-  description: "Plazos de una multa de tráfico explicados: 20 días naturales para pagar con el 50 % o alegar, un mes para la reposición, dos meses para el contencioso, prescripción y caducidad.",
+  description: "Plazos de una multa de tráfico: 20 días naturales para pagar con el 50 % o alegar, un mes para reponer, dos meses para el contencioso, y prescripción.",
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap narrow">
@@ -490,7 +490,7 @@ const guiaCard = (g) => `<li><a class="guide-link" href="/guias/${g.slug}/"><spa
 write("/guias", layout({
   path: "/guias",
   title: `Guías sobre multas de tráfico | ${site.despacho}`,
-  description: "Guías prácticas sobre multas de tráfico: plazos para recurrir, notificaciones en la DEV, margen de error del radar, alcoholemia y juicio rápido, e identificación del conductor.",
+  description: "Guías sobre multas de tráfico: plazos, notificaciones en la DEV, margen de error del radar, alcoholemia, juicio rápido e identificación del conductor.",
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap narrow">
@@ -542,7 +542,7 @@ ${finalCta("¿Quiere que revisemos su caso?")}`,
 if (site.asistenteIA) write("/analizar-multa", layout({
   path: "/analizar-multa",
   title: `Analizar una multa de tráfico con IA, gratis | ${site.despacho}`,
-  description: "Suba la foto de su multa y reciba al momento una primera orientación general: qué tipo de multa es, qué plazo vigilar y qué revisar. Gratis y sin compromiso.",
+  description: "Suba la foto de su multa y reciba una primera orientación: tipo de multa, plazo a vigilar y qué revisar. Gratis y sin compromiso.",
   body: `
 <section class="page-hero"><div class="wrap narrow">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Analizar mi multa</span></nav>
@@ -587,7 +587,7 @@ if (site.asistenteIA) write("/analizar-multa", layout({
 write("/despacho", layout({
   path: "/despacho",
   title: `${site.abogado}, abogado de multas en Illescas | ${site.despacho}`,
-  description: `${site.abogado}, ${colegiado}. Despacho propio en Illescas (Toledo) desde ${site.desde}. Recursos de multas de tráfico en toda España y defensa en delitos de tráfico.`,
+  description: `${site.abogado}, colegiado n.º ${site.numColegiado}. Despacho en Illescas (Toledo) desde ${site.desde}. Recursos de multas en toda España y delitos de tráfico.`,
   jsonld: [orgLd, { "@context": "https://schema.org", "@type": "Person", name: site.abogado, jobTitle: "Abogado", image: site.url + "/assets/abogado-retrato.jpg", worksFor: { "@id": site.url + "/#despacho" }, memberOf: { "@type": "Organization", name: site.colegio } }],
   body: `
 <section class="page-hero"><div class="wrap">
@@ -653,7 +653,7 @@ write("/contacto", layout({
 
 // ------------------------------------------------------------------ LEGALES
 const legal = (path, title, html) =>
-  write(path, layout({ path, title: `${title} | ${site.despacho}`, description: `${title} de ${site.despacho} (${site.marca}).`, body: `<section class="page-hero"><div class="wrap narrow"><h1>${esc(title)}</h1></div></section><section class="sec"><div class="wrap narrow legal">${html}<p class="muted small">Última actualización: ${new Date().toLocaleDateString("es-ES")}.</p></div></section>` }));
+  write(path, layout({ path, title: `${title} | ${site.despacho}`, description: `${title} de ${site.despacho} (${site.marca}). Información legal y de protección de datos de este sitio web.`, body: `<section class="page-hero"><div class="wrap narrow"><h1>${esc(title)}</h1></div></section><section class="sec"><div class="wrap narrow legal">${html}<p class="muted small">Última actualización: ${new Date().toLocaleDateString("es-ES")}.</p></div></section>` }));
 
 legal("/aviso-legal", "Aviso legal", `
 <h2>1. Datos identificativos (art. 10 de la Ley 34/2002, LSSI-CE)</h2>

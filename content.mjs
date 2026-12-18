@@ -43,7 +43,7 @@ export const servicios = [
     corto: "Alegaciones",
     precio: 150,
     h1: "Recurrir una multa de tráfico: alegaciones",
-    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos. Revisión de la denuncia, plazos y pruebas. Precio orientativo: 150 € + IVA. Abogado en Illescas (Toledo).",
+    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos: revisión de la denuncia, plazos y pruebas. Desde 150 € + IVA. Abogado en Illescas.",
     resumen: "Revisión de la denuncia y escrito de alegaciones dentro de los 20 días naturales.",
     intro: [
       "Una multa no es firme mientras no termina el procedimiento. Las alegaciones son el primer momento para defenderse: se presentan en los 20 días naturales siguientes a la notificación de la denuncia y permiten pedir las pruebas en que se apoya.",
@@ -74,7 +74,7 @@ export const servicios = [
     corto: "Identificación",
     precio: 150,
     h1: "Requerimiento de identificación del conductor",
-    meta: "Le requieren para identificar al conductor o le han multado por no hacerlo (doble o triple de la multa). Abogado de multas en Illescas. Precio orientativo: 150 € + IVA.",
+    meta: "Le piden identificar al conductor o le multaron por no hacerlo (doble o triple). Abogado de multas en Illescas. Desde 150 € + IVA.",
     resumen: "Respuesta al requerimiento o defensa frente a la multa por no identificar.",
     intro: [
       "Cuando la multa se capta sin detener el vehículo, la Administración requiere al titular para que identifique a quien conducía. El titular está obligado a facilitar sus datos, incluido el número de permiso (art. 11 de la Ley de Tráfico).",
@@ -103,7 +103,7 @@ export const servicios = [
     corto: "Velocidad",
     precio: 200,
     h1: "Multas de velocidad y radar",
-    meta: "Recurso de multas por exceso de velocidad captadas por radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Precio orientativo: 200 € + IVA.",
+    meta: "Recurso de multas de radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Desde 200 € + IVA.",
     resumen: "Revisión de la fotografía, del cinemómetro y de la cuantía según el exceso.",
     intro: [
       "En las multas de radar la prueba es técnica: la fotografía, la identificación del vehículo y el aparato que midió la velocidad. Se puede pedir que se aporten al expediente.",
@@ -132,7 +132,7 @@ export const servicios = [
     corto: "Puntos",
     precio: null,
     h1: "Retirada de puntos y pérdida de vigencia del permiso",
-    meta: "Defensa frente a la retirada de puntos y la pérdida de vigencia del permiso de conducir. Revisión de expedientes de la DGT. Abogado de tráfico en Illescas (Toledo).",
+    meta: "Defensa frente a la retirada de puntos y la pérdida de vigencia del permiso: revisión de expedientes de la DGT. Abogado de tráfico en Illescas.",
     resumen: "Defensa del permiso cuando las sanciones acumulan pérdida de puntos.",
     intro: [
       "Cada sanción firme que lleva aparejada retirada de puntos se anota en el Registro de Conductores e Infractores. Cuando el saldo llega a cero, la DGT inicia el procedimiento de pérdida de vigencia del permiso.",
@@ -160,7 +160,7 @@ export const servicios = [
     corto: "Reposición",
     precio: 250,
     h1: "Recurso de reposición contra una sanción de tráfico",
-    meta: "Recurso de reposición contra resoluciones sancionadoras de tráfico en el plazo de un mes. Recurso contencioso-administrativo. Abogado en Illescas. Precio orientativo: 250 € + IVA.",
+    meta: "Recurso de reposición contra sanciones de tráfico en el plazo de un mes, y contencioso-administrativo. Abogado en Illescas. Desde 250 € + IVA.",
     resumen: "Recurso en el mes siguiente a la resolución sancionadora y, si procede, vía judicial.",
     intro: [
       "Contra la resolución que le sanciona cabe recurso de reposición, potestativo, en el plazo de un mes desde su notificación. Se presenta ante el mismo órgano que sancionó (art. 96 de la Ley de Tráfico).",
@@ -188,7 +188,7 @@ export const servicios = [
     corto: "Apremio",
     precio: 300,
     h1: "Multa en vía de apremio o embargo",
-    meta: "Le reclaman una multa de tráfico con recargo de apremio o le han embargado la cuenta. Revisión de notificaciones y prescripción. Abogado en Illescas. Precio orientativo: 300 € + IVA.",
+    meta: "Multa de tráfico con recargo de apremio o cuenta embargada: revisión de notificaciones y prescripción. Abogado en Illescas. Desde 300 € + IVA.",
     resumen: "Revisión de la providencia de apremio, de las notificaciones y de la prescripción.",
     intro: [
       "Si la multa no se paga en los 15 días naturales siguientes a su firmeza, empieza la vía de apremio, con recargos y posible embargo de cuentas o salario (art. 110 de la Ley de Tráfico).",
@@ -220,7 +220,7 @@ export const servicios = [
       { fase: "Si hay que ir a juicio ante el juzgado de lo penal", precio: 1500 },
     ],
     h1: "Alcoholemia y delitos contra la seguridad vial",
-    meta: "Defensa penal en alcoholemias, conducción sin permiso, exceso de velocidad delictivo y negativa a la prueba. Juicios rápidos en Illescas, Toledo y Madrid. Precio orientativo: 1.000 € + IVA en instrucción y 1.500 € + IVA si hay juicio en lo penal.",
+    meta: "Defensa penal en alcoholemias, conducción sin permiso y negativa a la prueba. Juicios rápidos en Illescas, Toledo y Madrid. Desde 1.000 € + IVA.",
     resumen: "Defensa penal en juicios rápidos: alcohol, drogas, velocidad, permiso.",
     intro: [
       "Algunas conductas no son una multa, sino un delito: conducir con más de 0,60 mg/l en aire espirado o bajo la influencia del alcohol o las drogas, superar la velocidad en más de 60 km/h en vía urbana u 80 km/h en interurbana (art. 379 del Código Penal), negarse a las pruebas (art. 383) o conducir sin permiso (art. 384).",
