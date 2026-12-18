@@ -140,6 +140,7 @@ ${body}
         <li><a href="/aviso-legal/">Aviso legal</a></li>
         <li><a href="/privacidad/">Privacidad</a></li>
         <li><a href="/cookies/">Cookies</a></li>
+        <li><a href="#" data-cookies-config>Preferencias de cookies</a></li>
       </ul>
     </div>
   </div>
@@ -154,6 +155,7 @@ ${body}
 </nav>
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I("whatsapp")}</a>
 <script src="/assets/app.js" defer></script>
+<script src="/assets/cookies.js" defer></script>
 ${site.asistenteIA ? `<script src="/assets/chat.js" defer></script>` : ""}
 </body>
 </html>`;
@@ -706,9 +708,32 @@ legal("/privacidad", "Política de privacidad", `
 <p>La web funciona solo mediante conexión cifrada (HTTPS). La información se trata con confidencialidad y bajo el secreto profesional del abogado.</p>`);
 
 legal("/cookies", "Política de cookies", `
-<p>Esta web <strong>no utiliza cookies de análisis, publicidad ni seguimiento</strong>. Las tipografías y los iconos se sirven desde el propio dominio, sin conexiones a terceros.</p>
-<p>El asistente de chat guarda temporalmente la conversación en el almacenamiento de sesión de su navegador (<em>sessionStorage</em>) para que no se pierda al cambiar de página. Se borra al cerrar la pestaña. Es un almacenamiento estrictamente necesario para el servicio que usted solicita, por lo que no requiere consentimiento (art. 22.2 LSSI).</p>
-<p>Si en el futuro se incorporan cookies no necesarias, se pedirá su consentimiento previo.</p>`);
+<h2>Titular</h2>
+<p>${esc(site.abogado)}, NIF ${esc(site.nif)}, ${colegiado}. Domicilio profesional: ${esc(direccionTxt)}. Correo electrónico: ${esc(site.email)}.</p>
+<h2>Qué cookies se utilizan</h2>
+<p>Esta web <strong>no instala ninguna cookie de análisis si usted no las acepta</strong>. Las tipografías y los iconos se sirven desde el propio dominio. Al aceptar las cookies de análisis se carga Google Tag Manager, que activa Google Analytics.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.95rem">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Nombre</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Titular</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Finalidad</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Duración</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Tipo</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">cookies-consent-v1</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia (almacenamiento local)</td><td style="padding:8px;border-bottom:1px solid #ccc">Guarda si ha aceptado o rechazado las cookies de análisis.</td><td style="padding:8px;border-bottom:1px solid #ccc">Hasta que usted la borre</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">sessionStorage del asistente</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia</td><td style="padding:8px;border-bottom:1px solid #ccc">Conserva la conversación del chat al cambiar de página.</td><td style="padding:8px;border-bottom:1px solid #ccc">Hasta cerrar la pestaña</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Distingue usuarios para elaborar estadísticas de uso.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga_&lt;ID&gt;</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Mantiene el estado de la sesión de Google Analytics 4.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
+</tbody></table></div>
+<p class="muted small">Google Tag Manager es un gestor de etiquetas y no instala cookies por sí mismo. No se utilizan cookies publicitarias ni de perfilado.</p>
+<p>El almacenamiento del asistente de chat es estrictamente necesario para el servicio que usted solicita, por lo que no requiere consentimiento (art. 22.2 LSSI).</p>
+<h2>Finalidad y base jurídica</h2>
+<p>La finalidad es exclusivamente estadística: saber qué páginas se visitan y cómo se llega a ellas, para mejorar la web. La base jurídica es su consentimiento (art. 6.1.a RGPD), que puede retirar en cualquier momento sin que ello afecte a la licitud del tratamiento anterior.</p>
+<h2>Cómo gestionar o retirar su consentimiento</h2>
+<ul>
+<li>Pulse <a href="#" data-cookies-config>Preferencias de cookies</a> para volver a mostrar el aviso y cambiar su decisión.</li>
+<li>Puede borrar o bloquear las cookies desde la configuración de su navegador.</li>
+<li>Google ofrece un complemento para desactivar Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</li>
+</ul>
+<h2>Transferencias internacionales</h2>
+<p>Google puede tratar los datos de análisis fuera del Espacio Económico Europeo, incluidos Estados Unidos, al amparo de las garantías del RGPD, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo. Más información en la <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener">política de Google</a>.</p>
+<h2>Derechos y reclamaciones</h2>
+<p>Puede ejercer sus derechos escribiendo a ${esc(site.email)}. Más información en la <a href="/privacidad/">política de privacidad</a>. También puede reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>`);
 
 // ------------------------------------------------------------------ 404, sitemap, robots, llms
 write("/404.html", layout({ path: "/404", noindex: true, title: `Página no encontrada | ${site.despacho}`, description: "Página no encontrada.", body: `<section class="page-hero"><div class="wrap narrow"><h1>Esta página no existe</h1><p class="lead">Puede que la dirección haya cambiado. Si tiene una multa, empiece por aquí:</p>${ctaActions("actions-light")}</div></section>` }));
