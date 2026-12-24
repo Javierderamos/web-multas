@@ -156,7 +156,7 @@ export const guias = [
     titulo: "Alcoholemia en Illescas o Toledo: qué pasa en el juicio rápido",
     corto: "Alcoholemia y juicio rápido",
     description: "Qué alcoholemia es multa y cuál es delito, cómo es el juicio rápido, la conformidad con rebaja de un tercio de la pena y qué hacer si le citan.",
-    respuesta: "Si da <strong>más de 0,60 mg/l en aire espirado</strong> (o más de 1,2 g/l en sangre), es <strong>delito</strong> (art. 379.2 del Código Penal). Lo normal es que le citen ante el <strong>juzgado de guardia</strong> del partido judicial donde ocurrió (Illescas, Toledo…) para un juicio rápido. Allí puede llegar a una <strong>conformidad</strong>, con la pena reducida en un tercio, o ir a juicio ante el juzgado de lo penal.",
+    respuesta: "Si da <strong>más de 0,60 mg/l en aire espirado</strong> (o más de 1,2 g/l en sangre), es <strong>delito</strong> (art. 379.2 del Código Penal). Lo normal es que le citen ante el <strong>juzgado de guardia</strong> del partido judicial donde ocurrió (Illescas, Toledo…) para un juicio rápido. Allí puede llegar a una <strong>conformidad</strong>, con la pena reducida en un tercio, o ir a juicio ante la Sección de lo Penal.",
     servicio: "alcoholemia-delitos-trafico",
     fuentes: ["cp", "lecrim", "rgc", "ltsv"],
     cuerpo: `
@@ -185,7 +185,7 @@ export const guias = [
   <li><strong>Citación.</strong> La policía o la Guardia Civil le entrega una citación para el juzgado de guardia del partido judicial donde ocurrieron los hechos: Illescas, Toledo u otro. Desde la reforma de la Ley Orgánica 1/2025, los juzgados se integran en los Tribunales de Instancia; en la citación figura el nombre exacto.</li>
   <li><strong>En el juzgado de guardia.</strong> Declara asistido por abogado y el fiscal formula acusación.</li>
   <li><strong>Conformidad.</strong> Si acepta los hechos y la pena, el juez dicta sentencia en el acto con la <strong>pena reducida en un tercio</strong>, aunque quede por debajo del mínimo legal (art. 801 de la Ley de Enjuiciamiento Criminal). Se exige, entre otros requisitos, que la pena de prisión pedida, reducida en un tercio, no supere los dos años.</li>
-  <li><strong>Sin conformidad.</strong> Se señala juicio ante el juzgado de lo penal, en principio dentro de los <strong>15 días siguientes</strong> (art. 800.3). Allí se practican las pruebas y se dicta sentencia.</li>
+  <li><strong>Sin conformidad.</strong> Se señala juicio ante la Sección de lo Penal, en principio dentro de los <strong>15 días siguientes</strong> (art. 800.3). Allí se practican las pruebas y se dicta sentencia.</li>
 </ol>
 
 <h2>Antes de ir al juzgado</h2>

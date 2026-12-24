@@ -32,7 +32,7 @@ Web independiente para recurrir multas de tráfico, con diseño propio en la lí
 2. Ya están todos los datos: dominio `triplexabogados.es`, NIF, dirección, teléfono y WhatsApp 698 41 81 09, email, horario y titulación. Solo debe revisarlos si alguno cambia.
 3. Opcional: `geo` (coordenadas del despacho) para el enlace «Cómo llegar»; `googleReviewsUrl` para enlazar a sus reseñas reales de Google.
 4. Precios: están en `content.mjs`, campo `precio` de cada servicio (sin IVA). Si cambia uno, la web, los datos para Google y el asistente se actualizan solos.
-5. Fotos: ya incluidas en `public/assets/` (`abogado-retrato`, `abogado-revisando`, `abogado-despacho`, `abogado-cliente`, `fachada`, en .webp y .jpg).
+5. Fotos: ya incluidas en `public/assets/` (`javier-titulos`, `javier-mesa`, `fachada` y las de ambiente, en .webp).
 
 ## 3. Publicar (opción recomendada: GitHub + Cloudflare, sin instalar nada)
 

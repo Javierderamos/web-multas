@@ -8,6 +8,17 @@
     btn.setAttribute("aria-expanded", String(open));
   });
 
+  // Medición de contactos: solo si la persona ha aceptado las cookies de análisis. Sin nombres, teléfonos ni asunto.
+  const medir = (event, datos = {}) => { if (window.__gtmLoaded && window.dataLayer) window.dataLayer.push({ event, ...datos }); };
+  document.addEventListener("click", (e) => {
+    const h = e.target.closest?.("a[href]")?.getAttribute("href");
+    if (!h) return;
+    if (h.startsWith("tel:")) medir("contacto_llamada", { linea: "movil" });
+    else if (h.includes("wa.me")) medir("contacto_whatsapp");
+    else if (h === "#consulta") medir("boton_pedir_cita");
+    else if (h.startsWith("/analizar-multa")) medir("boton_analizar_multa");
+  });
+
   // Aparición discreta de secciones (el contenido es visible sin JS)
   const els = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
@@ -49,7 +60,8 @@
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || "No se ha podido enviar.");
         f.reset();
-        setMsg(msg, "Consulta recibida. Le contactaremos lo antes posible.", true);
+        medir("cita_solicitada", { via: "formulario" });
+        setMsg(msg, "Solicitud recibida. Le llamaré para confirmar la cita.", true);
       } catch (err) {
         setMsg(msg, err.message + " Puede llamar o escribir por WhatsApp.", false);
       } finally { busy(b, false); }

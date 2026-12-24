@@ -3,7 +3,7 @@
 //  Texto informativo general. Sin promesas de resultado (Código Deontológico
 //  de la Abogacía Española, art. 6). Los artículos citados se han comprobado
 //  en el texto consolidado del BOE (RDLeg 6/2015 y Ley 29/1998) el 09/12/2026.
-//  Precios indicados por el despacho: IVA no incluido.
+//  Precios base indicados por el despacho, sin IVA. La web muestra siempre el precio final con IVA.
 // =============================================================================
 
 export const IVA = 0.21;
@@ -42,8 +42,9 @@ export const servicios = [
     titulo: "Alegaciones a una multa",
     corto: "Alegaciones",
     precio: 150,
+    title: "Recurrir una multa de tráfico: abogado, desde 181,50 €",
     h1: "Recurrir una multa de tráfico: alegaciones",
-    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos: revisión de la denuncia, plazos y pruebas. Desde 150 € + IVA. Abogado en Illescas.",
+    meta: "Alegaciones contra multas de tráfico de la DGT y ayuntamientos: revisión de la denuncia, plazos y pruebas. Desde 181,50 €, IVA incluido. Abogado en Illescas.",
     resumen: "Revisión de la denuncia y escrito de alegaciones dentro de los 20 días naturales.",
     intro: [
       "Una multa no es firme mientras no termina el procedimiento. Las alegaciones son el primer momento para defenderse: se presentan en los 20 días naturales siguientes a la notificación de la denuncia y permiten pedir las pruebas en que se apoya.",
@@ -64,7 +65,7 @@ export const servicios = [
     faq: [
       { q: "¿Qué pierdo si pago con el 50 % de descuento?", a: "Si paga en los 20 días naturales, el procedimiento termina: renuncia a presentar alegaciones y la sanción queda firme en vía administrativa (art. 94 de la Ley de Tráfico). Solo cabría recurso contencioso-administrativo." },
       { q: "¿Y si no hago nada?", a: "En las infracciones leves, en las graves sin puntos no notificadas en el acto y en las graves y muy graves notificadas en el acto, si no alega ni paga en 20 días naturales la denuncia vale como resolución y la sanción se puede ejecutar a los 30 días naturales de la notificación (art. 95.4)." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA por el escrito de alegaciones. Antes de contratar revisamos la multa para comprobar si tiene sentido recurrirla." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 181,50 € con el IVA incluido por el escrito de alegaciones. Antes de contratar reviso la multa para comprobar si tiene sentido recurrirla." },
     ],
   },
   {
@@ -73,8 +74,9 @@ export const servicios = [
     titulo: "Identificación del conductor",
     corto: "Identificación",
     precio: 150,
+    title: "Identificar al conductor: requerimiento y multa",
     h1: "Requerimiento de identificación del conductor",
-    meta: "Le piden identificar al conductor o le multaron por no hacerlo (doble o triple). Abogado de multas en Illescas. Desde 150 € + IVA.",
+    meta: "Le piden identificar al conductor o le multaron por no hacerlo (doble o triple). Abogado de multas en Illescas. Desde 181,50 €, IVA incluido.",
     resumen: "Respuesta al requerimiento o defensa frente a la multa por no identificar.",
     intro: [
       "Cuando la multa se capta sin detener el vehículo, la Administración requiere al titular para que identifique a quien conducía. El titular está obligado a facilitar sus datos, incluido el número de permiso (art. 11 de la Ley de Tráfico).",
@@ -93,7 +95,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿Qué es el conductor habitual?", a: "El titular puede comunicar a la DGT quién es el conductor habitual del vehículo. En ese caso las obligaciones de identificación pasan a esa persona (art. 11.2 de la Ley de Tráfico)." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 150 € más IVA. El precio definitivo se confirma por escrito antes de empezar." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 181,50 € con el IVA incluido. El precio definitivo se confirma por escrito antes de empezar." },
     ],
   },
   {
@@ -102,12 +104,13 @@ export const servicios = [
     titulo: "Multas de velocidad y radar",
     corto: "Velocidad",
     precio: 200,
+    title: "Recurrir una multa de radar: abogado, desde 242 €",
     h1: "Multas de velocidad y radar",
-    meta: "Recurso de multas de radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Desde 200 € + IVA.",
+    meta: "Recurso de multas de radar o cinemómetro: fotografía, verificación del aparato y puntos. Abogado en Illescas. Desde 242 €, IVA incluido.",
     resumen: "Revisión de la fotografía, del cinemómetro y de la cuantía según el exceso.",
     intro: [
       "En las multas de radar la prueba es técnica: la fotografía, la identificación del vehículo y el aparato que midió la velocidad. Se puede pedir que se aporten al expediente.",
-      "Las multas por velocidad tienen su propia tabla de importes según el exceso (anexo IV de la Ley de Tráfico) y, a partir de cierto exceso, retirada de puntos. Revisamos si la cuantía y los puntos se corresponden con la velocidad medida.",
+      "Las multas por velocidad tienen su propia tabla de importes según el exceso (anexo IV de la Ley de Tráfico) y, a partir de cierto exceso, retirada de puntos. Reviso si la cuantía y los puntos se corresponden con la velocidad medida.",
     ],
     cuando: [
       "La fotografía no permite identificar bien el vehículo.",
@@ -122,7 +125,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿Cuándo es delito un exceso de velocidad?", a: "Cuando se supera en más de 60 km/h el límite en vía urbana o en más de 80 km/h en vía interurbana (art. 379.1 del Código Penal). En ese caso ya no es una multa administrativa, sino un procedimiento penal." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 200 € más IVA por las alegaciones. Si es un asunto penal, la defensa tiene otro presupuesto." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 242 € con el IVA incluido por las alegaciones. Si es un asunto penal, la defensa tiene otro presupuesto." },
     ],
   },
   {
@@ -131,12 +134,13 @@ export const servicios = [
     titulo: "Puntos y permiso de conducir",
     corto: "Puntos",
     precio: null,
+    title: "Pérdida de puntos del carné: abogado para recurrir",
     h1: "Retirada de puntos y pérdida de vigencia del permiso",
     meta: "Defensa frente a la retirada de puntos y la pérdida de vigencia del permiso: revisión de expedientes de la DGT. Abogado de tráfico en Illescas.",
     resumen: "Defensa del permiso cuando las sanciones acumulan pérdida de puntos.",
     intro: [
       "Cada sanción firme que lleva aparejada retirada de puntos se anota en el Registro de Conductores e Infractores. Cuando el saldo llega a cero, la DGT inicia el procedimiento de pérdida de vigencia del permiso.",
-      "Revisamos cada una de las sanciones que han restado puntos y el propio procedimiento de pérdida de vigencia, porque un defecto en cualquiera de ellos puede ser relevante.",
+      "Reviso cada una de las sanciones que han restado puntos y el propio procedimiento de pérdida de vigencia, porque un defecto en cualquiera de ellos puede ser relevante.",
     ],
     cuando: [
       "Le quedan pocos puntos y tiene una multa nueva con retirada.",
@@ -149,6 +153,7 @@ export const servicios = [
       "Alegaciones y recursos en el procedimiento de pérdida de vigencia.",
     ],
     faq: [
+      { q: "Me han notificado la pérdida de vigencia. ¿Qué plazo tengo?", a: "Un máximo de diez días para presentar alegaciones (art. 37 del Reglamento General de Conductores). Es más corto que el de una multa, así que llame en cuanto reciba la carta." },
       { q: "¿Pagar con descuento evita perder los puntos?", a: "No necesariamente. El pago reduce el importe a la mitad y cierra el procedimiento, pero la ley solo excluye el antecedente en el Registro cuando la infracción grave no lleva pérdida de puntos (art. 94.g)." },
       { q: "¿Cuánto cuesta?", a: "Depende del número de sanciones y del estado del expediente. Le damos presupuesto cerrado por escrito antes de empezar." },
     ],
@@ -160,7 +165,7 @@ export const servicios = [
     corto: "Reposición",
     precio: 250,
     h1: "Recurso de reposición contra una sanción de tráfico",
-    meta: "Recurso de reposición contra sanciones de tráfico en el plazo de un mes, y contencioso-administrativo. Abogado en Illescas. Desde 250 € + IVA.",
+    meta: "Recurso de reposición contra sanciones de tráfico en el plazo de un mes, y contencioso-administrativo. Abogado en Illescas. Desde 302,50 €, IVA incluido.",
     resumen: "Recurso en el mes siguiente a la resolución sancionadora y, si procede, vía judicial.",
     intro: [
       "Contra la resolución que le sanciona cabe recurso de reposición, potestativo, en el plazo de un mes desde su notificación. Se presenta ante el mismo órgano que sancionó (art. 96 de la Ley de Tráfico).",
@@ -178,7 +183,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿En el recurso puedo aportar nuevas pruebas?", a: "La ley indica que no se tendrán en cuenta hechos, documentos y alegaciones que pudieron aportarse en el procedimiento original (art. 96.4). Por eso es importante alegar bien desde el principio." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 250 € más IVA por el recurso de reposición. El recurso contencioso-administrativo se presupuesta aparte." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 302,50 € con el IVA incluido por el recurso de reposición. El recurso contencioso-administrativo se presupuesta aparte." },
     ],
   },
   {
@@ -187,12 +192,13 @@ export const servicios = [
     titulo: "Apremio y embargos",
     corto: "Apremio",
     precio: 300,
+    title: "Embargo por una multa de tráfico: abogado y recurso",
     h1: "Multa en vía de apremio o embargo",
-    meta: "Multa de tráfico con recargo de apremio o cuenta embargada: revisión de notificaciones y prescripción. Abogado en Illescas. Desde 300 € + IVA.",
+    meta: "Multa de tráfico con recargo de apremio o cuenta embargada: revisión de notificaciones y prescripción. Abogado en Illescas. Desde 363 €, IVA incluido.",
     resumen: "Revisión de la providencia de apremio, de las notificaciones y de la prescripción.",
     intro: [
       "Si la multa no se paga en los 15 días naturales siguientes a su firmeza, empieza la vía de apremio, con recargos y posible embargo de cuentas o salario (art. 110 de la Ley de Tráfico).",
-      "Muchas personas se enteran de la multa por primera vez con el embargo. Revisamos si las notificaciones anteriores se hicieron correctamente y si la sanción o la deuda pueden haber prescrito.",
+      "Muchas personas se enteran de la multa por primera vez con el embargo. Reviso si las notificaciones anteriores se hicieron correctamente y si la sanción o la deuda pueden haber prescrito.",
     ],
     cuando: [
       "Le han embargado la cuenta por una multa que no conocía.",
@@ -206,7 +212,7 @@ export const servicios = [
     ],
     faq: [
       { q: "¿Cuánto tarda en prescribir una multa?", a: "La sanción de multa prescribe a los cuatro años desde que es firme en vía administrativa (art. 112.4). La prescripción del cobro en vía de apremio se rige por la normativa tributaria." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 300 € más IVA. El precio definitivo se confirma por escrito antes de empezar." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 363 € con el IVA incluido. El precio definitivo se confirma por escrito antes de empezar." },
     ],
   },
   {
@@ -214,32 +220,53 @@ export const servicios = [
     icono: "martillo",
     titulo: "Alcoholemia y delitos de tráfico",
     corto: "Penal",
+    penal: true,
     precio: 1000,
     tramos: [
-      { fase: "Si el asunto termina en el juzgado de instrucción (por ejemplo, con conformidad en el juicio rápido)", precio: 1000 },
-      { fase: "Si hay que ir a juicio ante el juzgado de lo penal", precio: 1500 },
+      { fase: "Si el asunto termina en la Sección de Instrucción (por ejemplo, con conformidad en el juicio rápido)", precio: 1000 },
+      { fase: "Si hay que ir a juicio ante la Sección de lo Penal", precio: 1500 },
     ],
-    h1: "Alcoholemia y delitos contra la seguridad vial",
-    meta: "Defensa penal en alcoholemias, conducción sin permiso y negativa a la prueba. Juicios rápidos en Illescas, Toledo y Madrid. Desde 1.000 € + IVA.",
+    title: "Abogado de alcoholemia y juicio rápido en Toledo y Madrid",
+    h1: "Abogado para alcoholemias y delitos de tráfico",
+    meta: "¿Citado a un juicio rápido por alcoholemia? Le asisto en Illescas, Toledo y Madrid. Desde 1.210 €, IVA incluido. Llame antes de declarar: 698 418 109.",
     resumen: "Defensa penal en juicios rápidos: alcohol, drogas, velocidad, permiso.",
+    consulta: "Déjeme sus datos y le llamo. Si ya tiene fecha en el juzgado de guardia, marque la casilla de urgencia o llame directamente.",
     intro: [
-      "Algunas conductas no son una multa, sino un delito: conducir con más de 0,60 mg/l en aire espirado o bajo la influencia del alcohol o las drogas, superar la velocidad en más de 60 km/h en vía urbana u 80 km/h en interurbana (art. 379 del Código Penal), negarse a las pruebas (art. 383) o conducir sin permiso (art. 384).",
-      "Suelen tramitarse como juicio rápido, con citación ante el juzgado de guardia en pocos días. Le asisto desde el primer momento y valoramos juntos la conformidad o el juicio.",
+      "Si le han citado en el juzgado de guardia por alcoholemia, llame antes de declarar. Tiene derecho a examinar el atestado, a no declarar y a ir con el abogado que usted elija (arts. 118 y 796 LECrim).",
+      "Le asisto en el juzgado de guardia, estudio el atestado y le digo si conviene la conformidad o el juicio, y qué consecuencias tiene cada opción.",
     ],
     cuando: [
       "Le han citado ante el juzgado de guardia por un delito de tráfico.",
-      "Ha dado positivo en un control de alcohol o drogas.",
+      "Ha dado más de 0,60 mg/l en aire o ha tenido un accidente tras beber.",
       "Se negó a realizar la prueba.",
-      "Le han denunciado por conducir sin permiso o con el permiso retirado.",
+      "Le han denunciado por conducir sin permiso, sin puntos o con el permiso retirado.",
     ],
     hacemos: [
-      "Estudio del atestado y de las pruebas de detección.",
-      "Asistencia en el juzgado de guardia.",
-      "Conformidad cuando conviene, con la reducción de un tercio de la pena (art. 801 LECrim), o defensa en juicio.",
+      "Estudio del atestado, de las dos mediciones y de los tiempos entre ellas.",
+      "Asistencia en la declaración y en el juzgado de guardia.",
+      "Conformidad si le conviene, con la reducción de un tercio de la pena (art. 801 LECrim), o defensa en juicio.",
+    ],
+    secciones: [
+      { h2: "Cuándo es delito y cuándo es multa", p: [
+        "Es delito conducir con más de 0,60 mg/l en aire espirado (1,2 g/l en sangre), o con una tasa menor si el alcohol o las drogas influyeron en la conducción. También superar en más de 60 km/h el límite en vía urbana o en más de 80 km/h en interurbana (art. 379 CP).",
+        "Por debajo de esa tasa y sin influencia en la conducción, lo habitual es una sanción administrativa: el límite general es de 0,25 mg/l, y de 0,15 mg/l para conductores profesionales y noveles (art. 20 del Reglamento General de Circulación)." ] },
+      { h2: "Qué pena prevé la ley", p: [
+        "En la alcoholemia: prisión de tres a seis meses, o multa de seis a doce meses, o trabajos en beneficio de la comunidad de treinta y uno a noventa días. En todos los casos, privación del permiso por más de un año y hasta cuatro (art. 379 CP).",
+        "Negarse a la prueba se castiga con prisión de seis meses a un año y privación del permiso por más de un año y hasta cuatro (art. 383 CP). Por eso conviene someterse a ella y pedir después el análisis de contraste." ] },
+      { h2: "Qué ocurre en el juzgado de guardia", p: [
+        "Leo el atestado antes de que usted declare. Después el fiscal formula acusación y hay dos caminos: aceptar los hechos con la pena reducida en un tercio, lo que supone una condena, o no aceptarlos y preparar el juicio.",
+        "Si no hay conformidad, el juicio se señala dentro de los quince días siguientes, en principio (art. 800 LECrim)." ] },
+      { h2: "Qué debe tener a mano", p: [
+        "La citación, con el juzgado, la fecha y la hora. La copia de lo que firmó en el control. Su permiso de conducir. Si conduce para trabajar, el contrato o un certificado de la empresa.",
+        "Envíeme una foto de la citación por WhatsApp al 698 418 109 y le confirmo si puedo asistirle en esa fecha." ] },
     ],
     faq: [
-      { q: "¿Me quitarán el carné?", a: "Los delitos contra la seguridad vial suelen llevar privación del derecho a conducir. La duración depende del delito y de cómo termine el procedimiento." },
-      { q: "¿Cuánto cuesta?", a: "Orientativamente, 1.000 € más IVA si el asunto termina en el juzgado de instrucción y 1.500 € más IVA si hay que ir a juicio ante el juzgado de lo penal. El precio definitivo se fija por escrito tras estudiar el atestado." },
+      { q: "¿Me quitarán el carné?", a: "Si hay condena por alcoholemia, sí: la ley prevé más de un año y hasta cuatro (art. 379 CP). Si la privación supera los dos años, el permiso pierde su vigencia y hay que volver a obtenerlo (art. 47 CP)." },
+      { q: "¿Cuánto cuesta?", a: "Orientativamente, 1.210 € con el IVA incluido si el asunto termina en la Sección de Instrucción y 1.815 € con el IVA incluido si hay que ir a juicio ante la Sección de lo Penal. El precio definitivo se fija por escrito tras estudiar el atestado." },
+      { q: "¿Puedo entrar en prisión?", a: "La ley prevé la prisión como alternativa a la multa o a los trabajos en beneficio de la comunidad. Qué pena se pide depende de la tasa, de si hubo accidente y de los antecedentes. Se lo explico al ver el atestado." },
+      { q: "¿Me conviene la conformidad?", a: "Depende de la prueba. La pena se reduce en un tercio, pero es una condena y deja antecedentes. Por eso hay que leer el atestado antes de decidir." },
+      { q: "¿Tendré antecedentes penales?", a: "Sí, si hay condena. Se pueden cancelar cuando, cumplida la pena, pasa el plazo legal sin volver a delinquir: dos años para penas que no excedan de doce meses (art. 136 CP)." },
+      { q: "¿Puedo ir con mi abogado o me ponen uno de oficio?", a: "Puede acudir con el abogado que elija. Si no designa ninguno, se le nombra uno de oficio (art. 796 LECrim)." },
     ],
   },
 ];

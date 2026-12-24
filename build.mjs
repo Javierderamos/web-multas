@@ -27,15 +27,30 @@ const tel = `<a href="tel:${site.telefonoE164}">${esc(site.telefono)}</a>`;
 const mail = `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`;
 const wa = (txt = "Hola, quiero consultar una multa de tráfico.") => `https://wa.me/${site.whatsappE164}?text=${encodeURIComponent(txt)}`;
 // Precios orientativos: el definitivo se confirma por escrito (hoja de encargo).
-const precioTxt = (s) => s.tramos ? `${s.tramos.map((t) => euros(t.precio).replace(" €", "")).join(" – ")} € + IVA` : s.precio == null ? "Presupuesto a medida" : `${euros(s.precio)} + IVA`;
-const precioTotal = (s) => s.tramos ? "Orientativo, según la fase" : s.precio == null ? "Según el expediente" : `Orientativo · ${euros(conPrecio(s.precio).total)} IVA incluido`;
+const precioTxt = (s) => s.tramos ? `${s.tramos.map((t) => euros(conPrecio(t.precio).total).replace(" €", "")).join(" – ")} €` : s.precio == null ? "Presupuesto a medida" : euros(conPrecio(s.precio).total);
+const precioTotal = (s) => s.tramos ? "IVA incluido · orientativo, según la fase" : s.precio == null ? "Según el expediente" : `IVA incluido · orientativo (${euros(s.precio)} + IVA)`;
 const precioMin = (s) => (s.tramos ? Math.min(...s.tramos.map((t) => t.precio)) : s.precio);
 const precioMax = (s) => (s.tramos ? Math.max(...s.tramos.map((t) => t.precio)) : s.precio);
 const offerLd = (s) => s.tramos
-  ? { "@type": "AggregateOffer", lowPrice: precioMin(s), highPrice: precioMax(s), priceCurrency: "EUR", offerCount: s.tramos.length }
-  : { "@type": "Offer", price: s.precio, priceCurrency: "EUR", priceSpecification: { "@type": "PriceSpecification", price: s.precio, priceCurrency: "EUR", valueAddedTaxIncluded: false } };
+  ? { "@type": "AggregateOffer", lowPrice: conPrecio(precioMin(s)).total, highPrice: conPrecio(precioMax(s)).total, priceCurrency: "EUR", offerCount: s.tramos.length }
+  : { "@type": "Offer", price: conPrecio(s.precio).total, priceCurrency: "EUR", priceSpecification: { "@type": "PriceSpecification", price: conPrecio(s.precio).total, priceCurrency: "EUR", valueAddedTaxIncluded: true } };
 const pic = (name, alt, w, h, { eager = false, cls = "" } = {}) =>
   `<picture class="${cls}"><source srcset="/assets/${name}.webp" type="image/webp"><img src="/assets/${name}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+
+// Fotos adaptables: assets/<nombre>-800.webp y -1600.webp
+const FOTOS = {
+  "javier-titulos": [1600, 1067, `${site.abogado}, con toga, ante sus títulos en el despacho`],
+  "javier-mesa": [1200, 1796, `${site.abogado}, con toga, en su mesa del despacho`],
+  carretera: [1400, 933, "Autovía de noche con las luces de los coches"],
+  velocimetro: [1600, 1067, "Velocímetro de un coche"],
+  expedientes: [1400, 933, "Estantes llenos de expedientes en papel"],
+  escribiendo: [1600, 1067, "Manos de una persona con traje tomando notas en un cuaderno"],
+  codigos: [1400, 933, "Tomos jurídicos encuadernados en una estantería"],
+  firma: [1600, 1067, "Una persona firma un documento"],
+};
+const foto = (n, sizes, pos = "50% 50%") => { const [w, h, alt] = FOTOS[n]; return `<img src="/assets/${n}-800.webp" srcset="/assets/${n}-800.webp 800w, /assets/${n}-1600.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" style="object-position:${pos}" loading="lazy" decoding="async">`; };
+const banda = (n, pos) => `<figure class="banda">${foto(n, "100vw", pos)}</figure>`;
+const FOTO_SERVICIO = { "multas-velocidad-radar": "velocimetro", "alcoholemia-delitos-trafico": "carretera", "retirada-puntos": "carretera", "identificacion-conductor": "firma", "apremio-embargo": "expedientes", "recurso-reposicion": "codigos", "recurrir-multa": "escribiendo" };
 
 function write(path, html) {
   const file = join(OUT, path === "/" ? "index.html" : path.endsWith(".html") ? path : `${path}/index.html`);
@@ -44,7 +59,12 @@ function write(path, html) {
 }
 
 // ------------------------------------------------------------------ layout
-function layout({ path, title, description, body, jsonld = [], noindex = false }) {
+// Google corta los titulos a partir de unos 60 caracteres: el nombre solo se anade si cabe.
+function titulo(t) {
+  return t.length <= 42 ? `${t} | ${site.abogadoCorto}` : t;
+}
+
+function layout({ path, title, description, body, jsonld = [], noindex = false, penal = false }) {
   if (!noindex) pages.push(path);
   const canonical = site.url + (path === "/" ? "/" : path + "/");
   const is = (p) => (path === p || path.startsWith(p + "/") ? ' aria-current="page"' : "");
@@ -58,7 +78,7 @@ function layout({ path, title, description, body, jsonld = [], noindex = false }
 <link rel="canonical" href="${canonical}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="author" content="${esc(site.abogado)}">
-<meta name="theme-color" content="#1b2349">
+<meta name="theme-color" content="#16383d">
 <meta name="geo.region" content="ES-TO"><meta name="geo.placename" content="${esc(dir.localidad)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="${esc(site.despacho)} · ${esc(site.marca)}">
@@ -66,7 +86,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${site.url}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -74,22 +94,10 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <ul class="topbar-info">
-      <li>${I("pin")} ${esc(dir.calle)}, ${esc(dir.cp)} ${esc(dir.localidad)}</li>
-      <li>${I("telefono")} ${tel}</li>
-      <li>${I("email")} ${mail}</li>
-    </ul>
-    <ul class="topbar-social" aria-label="Redes sociales">
-      ${Object.entries(site.redes).map(([k, u]) => `<li><a href="${u}" target="_blank" rel="noopener" aria-label="${k[0].toUpperCase() + k.slice(1)}">${I(k)}</a></li>`).join("")}
-    </ul>
-  </div>
-</div>
 <header class="header">
   <div class="wrap header-in">
     <a class="brand" href="/">
-      ${seal("seal brand-seal")}
+      <span class="brand-sello" aria-hidden="true"></span>
       <span class="brand-txt"><strong>Javier de Ramos</strong><small>Abogados · ${esc(site.marca)}</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">${I("menu")}<span class="sr">Abrir menú</span></button>
@@ -106,7 +114,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
   </div>
   <div class="hdr-urg">
     <div class="wrap hdr-urg-in">
-      <span class="hdr-urg-txt"><strong>Urgencias</strong><span class="hdr-urg-long"> · detenidos y juicios rápidos por delitos de tráfico</span></span>
+      <span class="hdr-urg-txt">Asistencia urgente a detenidos</span>
       <a class="hdr-urg-tel" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>
     </div>
   </div>
@@ -117,8 +125,9 @@ ${body}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      ${seal("seal footer-seal")}
-      <p><strong>${esc(site.despacho)}</strong><br>${esc(site.abogado)}<br>${esc(colegiado)}</p>
+      <p><strong>${esc(site.despacho)}</strong><br>${esc(site.abogado)}<br>${esc(colegiado)}<br>En ejercicio desde 2009<br>En Illescas desde 2013</p>
+      ${site.googleReviewsUrl ? `<p>${site.opiniones.nota} sobre 5 · ${opinionesTxt}<br><a href="${esc(site.googleReviewsUrl)}" target="_blank" rel="noopener">Leer las opiniones en Google</a><br><a href="/aviso-legal/#opiniones">Cómo se muestran las opiniones</a></p>` : ""}
+      <p class="footer-social">${Object.entries(site.redes).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k === "tiktok" ? "TikTok" : k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</p>
     </div>
     <div>
       <p class="footer-h">Despacho</p>
@@ -145,13 +154,13 @@ ${body}
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© ${year} ${esc(site.despacho)}. Información general, no asesoramiento jurídico: cada multa requiere estudiar su expediente. Precios orientativos por trámite, IVA no incluido salvo que se indique.</p>
+    <p>© ${year} ${esc(site.despacho)}. Información general, no asesoramiento jurídico: cada multa requiere estudiar su expediente. Precios orientativos por trámite, con el IVA incluido.</p>
   </div>
 </footer>
 <nav class="dock" aria-label="Contacto rápido">
   <a href="tel:${site.telefonoE164}">${I("telefono")}<span>Llamar</span></a>
   <a href="${wa()}" target="_blank" rel="noopener">${I("whatsapp")}<span>WhatsApp</span></a>
-  ${site.asistenteIA ? `<a class="dock-main" href="/analizar-multa/">${I("lista")}<span>Analizar multa</span></a>` : `<a class="dock-main" href="/contacto/">${I("email")}<span>Consulta</span></a>`}
+  ${penal ? `<a class="dock-main" href="#consulta">${I("email")}<span>Pedir cita</span></a>` : site.asistenteIA ? `<a class="dock-main" href="/analizar-multa/">${I("lista")}<span>Analizar multa</span></a>` : `<a class="dock-main" href="/contacto/">${I("email")}<span>Consulta</span></a>`}
 </nav>
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I("whatsapp")}</a>
 <script src="/assets/app.js" defer></script>
@@ -183,6 +192,9 @@ const contactForm = (origen = "") => `
       <select name="area"><option value="">Seleccione…</option>${servicios.map((s) => `<option${s.titulo === origen ? " selected" : ""}>${esc(s.titulo)}</option>`).join("")}<option>No lo sé</option></select>
     </label>
   </div>
+  <label>¿Cuándo le llamo?
+    <select name="cuando"><option>Lo antes posible</option><option>Por la mañana, de 9:00 a 14:00</option><option>Por la tarde, de lunes a jueves, de 16:15 a 19:30</option></select>
+  </label>
   <label>Qué le ha llegado y cuándo<textarea name="mensaje" rows="4" maxlength="3000" placeholder="Tipo de multa, organismo (DGT, ayuntamiento…) y fecha en que la recibió."></textarea></label>
   <label class="check"><input type="checkbox" name="urgente" value="si"> <span>El plazo vence en los próximos días</span></label>
   <label class="check"><input type="checkbox" name="rgpd" required> <span>He leído la <a href="/privacidad/" target="_blank">política de privacidad</a> y consiento el tratamiento de mis datos para atender esta consulta. *</span></label>
@@ -208,12 +220,12 @@ const orgLd = {
   telephone: site.telefonoE164,
   email: site.email,
   foundingDate: String(site.desde),
-  priceRange: `${euros(Math.min(...servicios.filter((s) => s.precio).map(precioMin)))} - ${euros(Math.max(...servicios.filter((s) => s.precio).map(precioMax)))} + IVA (orientativo)`,
+  priceRange: `${euros(conPrecio(Math.min(...servicios.filter((s) => s.precio).map(precioMin))).total)} - ${euros(conPrecio(Math.max(...servicios.filter((s) => s.precio).map(precioMax))).total)}, IVA incluido (orientativo)`,
   address: { "@type": "PostalAddress", streetAddress: dir.calle, postalCode: dir.cp, addressLocality: dir.localidad, addressRegion: dir.provincia, addressCountry: "ES" },
   ...(site.geo ? { geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
   areaServed: [{ "@type": "Country", name: "España" }, ...site.zonas.map((z) => ({ "@type": "City", name: z }))],
   sameAs: [site.webPrincipal, ...Object.values(site.redes)],
-  employee: { "@type": "Attorney", name: site.abogado, jobTitle: "Abogado", memberOf: { "@type": "Organization", name: site.colegio } },
+  employee: { "@type": "Person", name: site.abogado, jobTitle: "Abogado", memberOf: { "@type": "Organization", name: site.colegio } },
   hasOfferCatalog: {
     "@type": "OfferCatalog", name: "Servicios de recurso de multas",
     itemListElement: servicios.filter((s) => s.precio).map((s) => ({ ...offerLd(s), itemOffered: { "@type": "Service", name: s.titulo } })),
@@ -300,14 +312,14 @@ const decisionBlock = () => `
         <p class="vs-art">Arts. 95 y 96 de la Ley de Tráfico</p>
       </div>
     </div>
-    <p class="note-line">${I("check")} Le decimos con franqueza si su multa tiene argumentos. Si no los tiene, le recomendaremos pagar con descuento.</p>
+    <p class="note-line">${I("check")} Le digo con franqueza si su multa tiene argumentos. Si no los tiene, le recomendaré pagar con descuento.</p>
   </div>
 </section>`;
 
 const preciosBlock = (titulo = "Servicios y precios") => `
 <section class="sec" id="precios">
   <div class="wrap">
-    <div class="sec-head" data-reveal><h2>${titulo}</h2><p class="lead">Precios orientativos por trámite. Antes de contratar revisamos su multa sin coste y le confirmamos el precio por escrito.</p></div>
+    <div class="sec-head" data-reveal><h2>${titulo}</h2><p class="lead">Precios orientativos por trámite. Antes de contratar reviso su multa sin coste y le confirmo el precio por escrito.</p></div>
     <ul class="pricelist" data-reveal>
       ${servicios.map((s) => `<li><a class="price-row" href="/${s.slug}/">
         <span class="pr-ico">${I(s.icono)}</span>
@@ -315,17 +327,17 @@ const preciosBlock = (titulo = "Servicios y precios") => `
         <span class="pr-price"><strong>${precioTxt(s)}</strong><span>${precioTotal(s)}</span></span>
         <span class="pr-go">${I("flecha")}</span></a></li>`).join("")}
     </ul>
-    <p class="small muted">Precios orientativos: el definitivo se fija en la hoja de encargo tras revisar el expediente. IVA del 21 %. No se incluyen tasas, el recurso contencioso-administrativo ni la intervención de procurador cuando sea necesaria, que se presupuestan aparte.</p>
+    <p class="small muted">Precios orientativos: el definitivo se fija en la hoja de encargo tras revisar el expediente. Incluyen el IVA (21 %). No se incluyen tasas, el recurso contencioso-administrativo ni la intervención de procurador cuando sea necesaria, que se presupuestan aparte.</p>
   </div>
 </section>`;
 
 const aboutBlock = () => `
 <section class="sec sec-paper about">
   <div class="wrap about-in">
-    <div class="about-photo" data-reveal>${pic("abogado-revisando", `${site.abogado} revisando una notificación en su despacho`, 1400, 933)}</div>
+    <div class="about-photo" data-reveal>${foto("javier-titulos", "(min-width:901px) 55vw, 100vw", "60% 30%")}</div>
     <div class="about-copy" data-reveal>
-      <h2>Le atiende el abogado, no un call center</h2>
-      <p>Soy ${esc(site.abogado)}, abogado colegiado en el ${esc(site.colegio)} con el n.º ${esc(site.numColegiado)} y titular de mi propio despacho en ${esc(dir.localidad)} desde ${site.desde}.</p>
+      <h2>Le atiende el abogado, de principio a fin</h2>
+      <p>Soy ${esc(site.abogado)}, abogado colegiado en el ${esc(site.colegio)} con el n.º ${esc(site.numColegiado)} y titular de mi propio despacho en ${esc(dir.localidad)} desde ${site.enIllescasDesde}.</p>
       <p>Reviso personalmente cada multa, le explico qué se puede hacer y qué no, y presento los escritos por vía telemática ante la DGT, los ayuntamientos y las comunidades autónomas. Las multas pueden tramitarse a distancia; los delitos de tráfico los defiendo en los juzgados de ${esc(site.zonas.slice(0, 4).join(", "))} y partidos cercanos.</p>
       <ul class="ticks">
         <li>Precio orientativo publicado y confirmado por escrito antes de empezar.</li>
@@ -337,12 +349,24 @@ const aboutBlock = () => `
   </div>
 </section>`;
 
+const opinionesTxt = `${site.opiniones.total} opiniones en Google · ${site.opiniones.fecha}`;
+const opinionesBlock = () => !site.googleReviewsUrl ? "" : `
+<section class="sec opiniones">
+  <div class="wrap opiniones-in" data-reveal>
+    <div>
+      <h2>Opiniones en Google</h2>
+      <p>Las publican los usuarios en la ficha de Google del despacho, donde puede leerlas todas. Se refieren al despacho en general, no solo a multas, y no garantizamos que procedan de clientes. <a href="/aviso-legal/#opiniones">Cómo se muestran</a>.</p>
+    </div>
+    <a class="google-nota" href="${esc(site.googleReviewsUrl)}" target="_blank" rel="noopener"><span class="nota">${site.opiniones.nota}</span><span class="txt">${opinionesTxt}</span><strong>Leer las opiniones en Google</strong></a>
+  </div>
+</section>`;
+
 const finalCta = (titulo = "¿Le ha llegado una multa?") => `
 <section class="sec sec-ink cta-final">
   <div class="wrap cta-in">
     <div data-reveal>
       <h2>${esc(titulo)}</h2>
-      <p class="lead">Envíenos una foto o cuéntenos qué le ha llegado. Le decimos qué plazo tiene y si merece la pena recurrir.</p>
+      <p class="lead">Envíeme una foto o cuénteme qué le ha llegado. Le digo qué plazo tiene y si merece la pena recurrir.</p>
       ${ctaActions("actions-light")}
     </div>
     <div data-reveal>${contactForm()}</div>
@@ -352,39 +376,32 @@ const finalCta = (titulo = "¿Le ha llegado una multa?") => `
 // ------------------------------------------------------------------ INICIO
 write("/", layout({
   path: "/",
-  title: `Abogado para recurrir multas de tráfico | ${site.despacho}`,
-  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 150 € + IVA, reposición, apremio y alcoholemias. Abogado en Illescas (Toledo).`,
+  title: titulo(`Abogado para recurrir multas de tráfico`),
+  description: `Recurrimos multas de tráfico de la DGT y ayuntamientos: alegaciones desde 181,50 € (IVA incluido), reposición, apremio y alcoholemias. Abogado en Illescas (Toledo).`,
   jsonld: [orgLd, faqLd(servicios[0].faq)],
   body: `
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1>Le han puesto una multa. <span>Revísela antes de pagar.</span></h1>
-      <p class="lead">Abogado colegiado para recurrir multas de tráfico de la DGT, ayuntamientos y comunidades autónomas. Le decimos si tiene argumentos y cuánto le costará antes de empezar.</p>
+      <h1>Abogado para recurrir multas de tráfico. <span>Revísela antes de pagar.</span></h1>
+      <p class="lead">Recurro multas de la DGT, de ayuntamientos y de comunidades autónomas en toda España. Antes de empezar le digo si hay argumentos y cuánto le costará.</p>
       ${ctaActions("actions-light")}
       <ul class="hero-trust">
         <li>${I("escudo")} ${esc(site.colegioSigla)} n.º ${esc(site.numColegiado)}</li>
-        <li>${I("casa")} Despacho en ${esc(dir.localidad)} desde ${site.desde}</li>
-        <li>${I("euro")} Alegaciones desde 150 € + IVA, orientativo</li>
+        <li>${I("casa")} Despacho en ${esc(dir.localidad)} desde ${site.enIllescasDesde}</li>
+        <li>${I("euro")} Alegaciones desde 181,50 €, IVA incluido (orientativo)</li>
       </ul>
     </div>
-    <figure class="hero-photo">
-      ${pic("abogado-retrato", `${site.abogado}, abogado, en su despacho`, 880, 1100, { eager: true })}
-      <figcaption><strong>${esc(site.abogado)}</strong><span>Abogado · ${esc(site.colegioSigla)} n.º ${esc(site.numColegiado)}</span></figcaption>
-    </figure>
-  </div>
-  <div class="hero-band">
-    <div class="wrap hero-band-in">
-      <p><strong>20 días naturales</strong> desde la notificación para pagar con el 50 % o presentar alegaciones.</p>
-      <a href="#plazos">Ver todos los plazos ${I("flecha")}</a>
-    </div>
+    <aside class="hero-plazo"><strong><b>20</b> días naturales</strong><p>Desde la notificación, para pagar con el 50 % o presentar alegaciones.</p><a href="#plazos">Ver todos los plazos</a></aside>
   </div>
 </section>
 ${anatomiaBlock()}
 ${timelineBlock({ compact: true })}
 ${preciosBlock()}
+${banda("carretera", "50% 60%")}
 ${decisionBlock()}
 ${aboutBlock()}
+${opinionesBlock()}
 ${faqBlock([...servicios[0].faq.slice(0, 2), servicios[1].faq[0], servicios[2].faq[0], servicios[5].faq[0]])}
 ${finalCta()}`,
 }));
@@ -392,16 +409,16 @@ ${finalCta()}`,
 // ------------------------------------------------------------------ SERVICIOS (índice)
 write("/servicios", layout({
   path: "/servicios",
-  title: `Servicios y precios para recurrir multas | ${site.despacho}`,
-  description: "Precios orientativos para recurrir multas: alegaciones 150 €, radar 200 €, reposición 250 €, apremio 300 € y defensa penal desde 1.000 € (IVA no incluido).",
+  title: titulo(`Servicios y precios para recurrir multas`),
+  description: "Precios orientativos para recurrir multas: alegaciones 181,50 €, radar 242 €, reposición 302,50 €, apremio 363 € y defensa penal desde 1.210 €. IVA incluido.",
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Servicios y precios</span></nav>
   <h1>Servicios y precios</h1>
-  <p class="lead">Cada trámite tiene un precio orientativo, que le confirmamos por escrito antes de empezar. Si su multa no tiene argumentos, se lo decimos antes de cobrar nada.</p>
+  <p class="lead">Cada trámite tiene un precio orientativo, que le confirmo por escrito antes de empezar. Si su multa no tiene argumentos, se lo digo antes de cobrar nada.</p>
 </div></section>
-${preciosBlock("Qué podemos hacer por usted")}
+${preciosBlock("Qué puedo hacer por usted")}
 ${decisionBlock()}
 ${finalCta("Cuéntenos qué le ha llegado")}`,
 }));
@@ -411,7 +428,8 @@ for (const s of servicios) {
   const otros = servicios.filter((o) => o.slug !== s.slug).slice(0, 4);
   write(`/${s.slug}`, layout({
     path: `/${s.slug}`,
-    title: `${s.h1} | ${site.despacho}`,
+    title: titulo(s.title ?? s.h1),
+    penal: !!s.penal,
     description: s.meta,
     jsonld: [
       orgLd,
@@ -433,24 +451,28 @@ for (const s of servicios) {
   <aside class="price-card" aria-label="Precio del servicio">
     <span class="pc-ico">${I(s.icono)}</span>
     <p class="pc-name">${esc(s.titulo)}</p>
-    ${s.tramos ? `<ul class="pc-tramos">${s.tramos.map((t) => `<li><span>${esc(t.fase)}</span><strong>${euros(t.precio)} + IVA</strong><small>${euros(conPrecio(t.precio).total)} IVA incluido</small></li>`).join("")}</ul>` : `<p class="pc-price">${precioTxt(s)}</p>
-    <p class="pc-total">${s.precio == null ? "Según el expediente" : `${euros(conPrecio(s.precio).total)} IVA incluido`}</p>`}
+    ${s.tramos ? `<ul class="pc-tramos">${s.tramos.map((t) => `<li><span>${esc(t.fase)}</span><strong>${euros(conPrecio(t.precio).total)}</strong><small>IVA incluido (${euros(t.precio)} + IVA)</small></li>`).join("")}</ul>` : `<p class="pc-price">${precioTxt(s)}</p>
+    <p class="pc-total">${s.precio == null ? "Según el expediente" : `IVA incluido (${euros(s.precio)} + IVA)`}</p>`}
     <p class="pc-note">Precio orientativo. El definitivo se confirma por escrito antes de empezar.</p>
-    <a class="btn btn-primary block" href="/analizar-multa/">${I("lista")} Analizar mi multa</a>
+    ${s.slug === "alcoholemia-delitos-trafico" ? `<a class="btn btn-primary block" href="tel:${site.telefonoE164}">${I("telefono")} Llamar: ${esc(site.telefono)}</a>
+    <a class="btn btn-line block" href="#consulta">Pedir cita</a>` : `<a class="btn btn-primary block" href="/analizar-multa/">${I("lista")} Analizar mi multa</a>
+    <a class="btn btn-line block" href="#consulta">Pedir cita</a>`}
     <a class="btn btn-wa block" href="${wa(`Hola, quiero consultar: ${s.titulo}.`)}" target="_blank" rel="noopener">${I("whatsapp")} WhatsApp</a>
-    <a class="btn btn-line block" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>
+    ${s.slug === "alcoholemia-delitos-trafico" ? "" : `<a class="btn btn-line block" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>`}
   </aside>
 </div></section>
 <section class="sec"><div class="wrap two">
   <div data-reveal><h2>Cuándo le conviene</h2><ul class="ticks">${s.cuando.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
   <div data-reveal><h2>Qué incluye</h2><ul class="ticks ticks-alt">${s.hacemos.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
 </div></section>
+${s.secciones ? `<section class="sec sec-paper"><div class="wrap two">${s.secciones.map((x) => `<div data-reveal><h2>${esc(x.h2)}</h2>${x.p.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div></section>` : ""}
 ${s.slug === "alcoholemia-delitos-trafico" ? "" : timelineBlock({ compact: true })}
+${banda(FOTO_SERVICIO[s.slug] ?? "escribiendo")}
 ${faqBlock(s.faq)}
 <section class="sec sec-paper" id="consulta"><div class="wrap two">
   <div data-reveal>
-    <h2>Consulte su caso</h2>
-    <p>Déjenos sus datos y le llamamos para revisar la multa. Si el plazo vence pronto, márquelo.</p>
+    <h2>Pida cita o que le llame</h2>
+    <p>${esc(s.consulta ?? "Deje sus datos y elija cuándo le viene bien. Si el plazo vence en los próximos días, márquelo y daré prioridad a su consulta.")}</p>
     <h3 class="h-small">Otros trámites</h3>
     <ul class="links">${otros.map((o) => `<li><a href="/${o.slug}/">${I(o.icono)} ${esc(o.titulo)}</a></li>`).join("")}</ul>
   </div>
@@ -462,7 +484,7 @@ ${faqBlock(s.faq)}
 // ------------------------------------------------------------------ PLAZOS
 write("/plazos-multas", layout({
   path: "/plazos-multas",
-  title: `Plazos para recurrir una multa de tráfico | ${site.despacho}`,
+  title: titulo(`Plazos para recurrir una multa de tráfico`),
   description: "Plazos de una multa de tráfico: 20 días naturales para pagar con el 50 % o alegar, un mes para reponer, dos meses para el contencioso, y prescripción.",
   jsonld: [orgLd],
   body: `
@@ -473,6 +495,7 @@ write("/plazos-multas", layout({
 </div></section>
 ${timelineBlock()}
 ${datosBlock()}
+${banda("expedientes")}
 ${decisionBlock()}
 <section class="sec"><div class="wrap narrow">
   <h2>Fuentes</h2>
@@ -489,7 +512,7 @@ const guiaCard = (g) => `<li><a class="guide-link" href="/guias/${g.slug}/"><spa
 
 write("/guias", layout({
   path: "/guias",
-  title: `Guías sobre multas de tráfico | ${site.despacho}`,
+  title: titulo(`Guías sobre multas de tráfico`),
   description: "Guías sobre multas de tráfico: plazos, notificaciones en la DEV, margen de error del radar, alcoholemia, juicio rápido e identificación del conductor.",
   jsonld: [orgLd],
   body: `
@@ -508,7 +531,7 @@ for (const g of guias) {
   const otras = guias.filter((x) => x.slug !== g.slug);
   write(path, layout({
     path,
-    title: `${g.titulo} | ${site.despacho}`,
+    title: titulo(`${g.titulo}`),
     description: g.description,
     jsonld: [
       { "@context": "https://schema.org", "@type": "Article", headline: g.titulo, description: g.description, author: autorLd, publisher: { "@type": "LegalService", name: site.despacho, url: site.url + "/" }, inLanguage: "es-ES", dateModified: "2026-12-16", mainEntityOfPage: `${site.url}${path}/` },
@@ -527,21 +550,21 @@ for (const g of guias) {
 <section class="sec"><div class="wrap narrow guide">
   <div class="answer"><p class="answer-h">${I("check")} Respuesta corta</p><p>${g.respuesta}</p></div>
   ${g.cuerpo}
-  ${serv ? `<aside class="guide-cta"><p><strong>${esc(serv.titulo)}</strong> · ${esc(precioTxt(serv))} (orientativo)</p><p>${esc(serv.resumen)}</p><p><a class="btn btn-primary" href="/${serv.slug}/">Ver el servicio</a> <a class="btn btn-line" href="/analizar-multa/">Analizar mi multa gratis</a></p></aside>` : ""}
+  ${serv ? `<aside class="guide-cta"><p><strong>${esc(serv.titulo)}</strong> · ${esc(precioTxt(serv))}${serv.precio == null && !serv.tramos ? "" : ", IVA incluido"} (orientativo)</p><p>${esc(serv.resumen)}</p><p><a class="btn btn-primary" href="/${serv.slug}/">Ver el servicio</a> <a class="btn btn-line" href="/analizar-multa/">Analizar mi multa gratis</a></p></aside>` : ""}
   <h2>Fuentes</h2>
   <ul class="small">${g.fuentes.map((k) => `<li>${fuenteHtml(k)}</li>`).join("")}</ul>
   <p class="small muted">Textos consolidados del BOE consultados el ${fechaGuias}. Información general, que no sustituye al estudio de su caso: algunas comunidades autónomas y ayuntamientos aplican normas propias, y la normativa puede cambiar.</p>
 </div></section>
 ${faqBlock(g.faq)}
 <section class="sec"><div class="wrap narrow"><h2>Otras guías</h2><ul class="guide-list">${otras.map(guiaCard).join("")}</ul></div></section>
-${finalCta("¿Quiere que revisemos su caso?")}`,
+${finalCta("¿Quiere que revise su caso?")}`,
   }));
 }
 
 // ------------------------------------------------------------------ ANALIZADOR IA
 if (site.asistenteIA) write("/analizar-multa", layout({
   path: "/analizar-multa",
-  title: `Analizar una multa de tráfico con IA, gratis | ${site.despacho}`,
+  title: titulo(`Analizar una multa de tráfico con IA, gratis`),
   description: "Suba la foto de su multa y reciba una primera orientación: tipo de multa, plazo a vigilar y qué revisar. Gratis y sin compromiso.",
   body: `
 <section class="page-hero"><div class="wrap narrow">
@@ -577,7 +600,7 @@ if (site.asistenteIA) write("/analizar-multa", layout({
   <div class="ia-result" hidden>
     <h2>Su orientación</h2>
     <div class="ia-text"></div>
-    <div class="notice">${I("escudo")}<p>Orientación general. Para saber si su multa tiene argumentos reales necesitamos revisar la notificación completa.</p></div>
+    <div class="notice">${I("escudo")}<p>Orientación general. Para saber si su multa tiene argumentos reales hay que revisar la notificación completa.</p></div>
     ${ctaActions()}
   </div>
 </div></section>`,
@@ -586,21 +609,21 @@ if (site.asistenteIA) write("/analizar-multa", layout({
 // ------------------------------------------------------------------ DESPACHO
 write("/despacho", layout({
   path: "/despacho",
-  title: `${site.abogado}, abogado de multas en Illescas | ${site.despacho}`,
-  description: `${site.abogado}, colegiado n.º ${site.numColegiado}. Despacho en Illescas (Toledo) desde ${site.desde}. Recursos de multas en toda España y delitos de tráfico.`,
-  jsonld: [orgLd, { "@context": "https://schema.org", "@type": "Person", name: site.abogado, jobTitle: "Abogado", image: site.url + "/assets/abogado-retrato.jpg", worksFor: { "@id": site.url + "/#despacho" }, memberOf: { "@type": "Organization", name: site.colegio } }],
+  title: titulo(`${site.abogado}, abogado de multas en Illescas`),
+  description: `${site.abogado}, colegiado n.º ${site.numColegiado}. Despacho en Illescas (Toledo) desde ${site.enIllescasDesde}. Recursos de multas en toda España y delitos de tráfico.`,
+  jsonld: [orgLd, { "@context": "https://schema.org", "@type": "Person", name: site.abogado, jobTitle: "Abogado", image: site.url + "/assets/fachada.jpg", worksFor: { "@id": site.url + "/#despacho" }, memberOf: { "@type": "Organization", name: site.colegio } }],
   body: `
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>El abogado</span></nav>
   <h1>${esc(site.abogado)}</h1>
-  <p class="lead">${esc(colegiado)}. Titular de ${esc(site.despacho)}, en ${esc(dir.localidad)}, desde ${site.desde}.</p>
+  <p class="lead">${esc(colegiado)}. Titular de ${esc(site.despacho)}, en ${esc(dir.localidad)}, desde ${site.enIllescasDesde}.</p>
 </div></section>
 <section class="sec"><div class="wrap two">
-  <figure class="portrait" data-reveal>${pic("abogado-despacho", `${site.abogado} en su despacho`, 880, 1100)}</figure>
+  <figure class="portrait" data-reveal>${foto("javier-mesa", "(min-width:901px) 42vw, 100vw", "50% 30%")}</figure>
   <div data-reveal>
-    <h2>Un despacho pequeño, a propósito</h2>
-    <p>Abrí el despacho en ${esc(dir.localidad)} en ${site.desde}. Desde entonces trabajo con una idea sencilla: quien me encarga un asunto sabe en todo momento quién lo lleva y en qué punto está.</p>
-    <p>En materia de tráfico preparo alegaciones y recursos contra multas de la DGT, ayuntamientos y comunidades autónomas, que se presentan por vía telemática desde cualquier lugar de España. Cuando la conducta es delito —alcoholemia, velocidad muy elevada, negativa a las pruebas o conducción sin permiso— asumo la defensa ante el juzgado.</p>
+    <h2>Quién lleva su recurso</h2>
+    <p>Empecé a ejercer por cuenta propia en 2011, en la calle Génova de Madrid, y en ${site.enIllescasDesde} me trasladé a ${esc(dir.localidad)}. Desde el principio trabajo con una idea sencilla: quien me encarga un asunto sabe en todo momento quién lo lleva y en qué punto está.</p>
+    <p>En materia de tráfico preparo alegaciones y recursos contra multas de la DGT, ayuntamientos y comunidades autónomas, que se presentan por vía telemática desde cualquier lugar de España. Cuando la conducta es delito (alcoholemia, velocidad muy elevada, negativa a las pruebas o conducción sin permiso) asumo la defensa ante el juzgado.</p>
     <ul class="ticks">
       <li>Atención personal del abogado titular.</li>
       <li>Precio orientativo publicado y hoja de encargo por escrito.</li>
@@ -610,15 +633,14 @@ write("/despacho", layout({
     <p><a class="link-arrow" href="${site.webPrincipal}" rel="noopener">Otras áreas del despacho: penal, familia y civil ${I("externo")}</a></p>
   </div>
 </div></section>
-<section class="sec sec-paper"><div class="wrap two">
-  <figure class="facade" data-reveal>${pic("fachada", `Fachada del despacho ${site.despacho} en ${dir.calle}, ${dir.localidad}`, 900, 663)}<figcaption>${esc(direccionTxt)}</figcaption></figure>
-  <div data-reveal>
-    <h2>Dónde estamos</h2>
-    <p>${esc(direccionTxt)}. Atención con cita previa.</p>
-    <p>${I("telefono")} ${tel}<br>${I("email")} ${mail}</p>
-    <p class="muted">${esc(site.horario)}</p>
-    ${site.geo ? `<p><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">Cómo llegar ${I("externo")}</a></p>` : `<p><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionTxt)}" target="_blank" rel="noopener">Ver en el mapa ${I("externo")}</a></p>`}
+<section class="sec sec-paper"><div class="wrap donde">
+  <h2>Dónde estamos</h2>
+  <div class="donde-datos">
+    <div><h3>Dirección</h3><p>${esc(direccionTxt)}</p>${site.geo ? `<p><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">Cómo llegar ${I("externo")}</a></p>` : `<p><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionTxt)}" target="_blank" rel="noopener">Ver en el mapa ${I("externo")}</a></p>`}</div>
+    <div><h3>Teléfono y correo</h3><p>${I("telefono")} ${tel}<br>${I("email")} ${mail}</p></div>
+    <div><h3>Horario</h3><p>${esc(site.horario)}</p></div>
   </div>
+  <figure class="facade">${pic("fachada", `${site.abogado} en la puerta de su despacho, en ${dir.localidad}`, 900, 663)}<figcaption>El despacho, en la calle Cardenal Cisneros, 7, de Illescas.</figcaption></figure>
 </div></section>
 ${finalCta()}`,
 }));
@@ -626,14 +648,14 @@ ${finalCta()}`,
 // ------------------------------------------------------------------ CONTACTO
 write("/contacto", layout({
   path: "/contacto",
-  title: `Contacto: abogado de multas en Illescas | ${site.despacho}`,
+  title: titulo(`Contacto: abogado de multas en Illescas`),
   description: `Consulte su multa de tráfico con ${site.despacho}: teléfono y WhatsApp ${site.telefono}, email y formulario. Despacho en Illescas (Toledo).`,
   jsonld: [orgLd],
   body: `
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Contacto</span></nav>
   <h1>Cuéntenos qué le ha llegado</h1>
-  <p class="lead">La forma más rápida es enviar una foto de la multa por WhatsApp. Le respondemos con el plazo que tiene y lo que se puede hacer.</p>
+  <p class="lead">La forma más rápida es enviar una foto de la multa por WhatsApp. Le respondo con el plazo que tiene y lo que se puede hacer.</p>
   ${ctaActions("actions-light")}
 </div></section>
 <section class="sec"><div class="wrap two">
@@ -646,14 +668,13 @@ write("/contacto", layout({
       <li>${I("pin")}<span><strong>Despacho</strong>${esc(direccionTxt)}</span></li>
       <li>${I("reloj")}<span><strong>Horario</strong>${esc(site.horario)}</span></li>
     </ul>
-    ${pic("abogado-cliente", `${site.abogado} atendiendo a una clienta en el despacho`, 1400, 933, { cls: "contact-photo" })}
   </div>
 </div></section>`,
 }));
 
 // ------------------------------------------------------------------ LEGALES
 const legal = (path, title, html) =>
-  write(path, layout({ path, title: `${title} | ${site.despacho}`, description: `${title} de ${site.despacho} (${site.marca}). Información legal y de protección de datos de este sitio web.`, body: `<section class="page-hero"><div class="wrap narrow"><h1>${esc(title)}</h1></div></section><section class="sec"><div class="wrap narrow legal">${html}<p class="muted small">Última actualización: ${new Date().toLocaleDateString("es-ES")}.</p></div></section>` }));
+  write(path, layout({ path, title: titulo(`${title}`), description: `${title} de ${site.despacho} (${site.marca}). Información legal y de protección de datos de este sitio web.`, body: `<section class="page-hero"><div class="wrap narrow"><h1>${esc(title)}</h1></div></section><section class="sec"><div class="wrap narrow legal">${html}<p class="muted small">Última actualización: ${new Date().toLocaleDateString("es-ES")}.</p></div></section>` }));
 
 legal("/aviso-legal", "Aviso legal", `
 <h2>1. Datos identificativos (art. 10 de la Ley 34/2002, LSSI-CE)</h2>
@@ -662,21 +683,24 @@ legal("/aviso-legal", "Aviso legal", `
   <li><strong>NIF:</strong> ${esc(site.nif)}</li>
   <li><strong>Domicilio profesional:</strong> ${esc(direccionTxt)}</li>
   <li><strong>Correo electrónico:</strong> ${mail} · <strong>Teléfono:</strong> ${tel}</li>
-  <li><strong>Profesión regulada:</strong> Abogado. ${esc(colegiado)} (https://www.icatoledo.es).</li>
+  <li><strong>Profesión regulada:</strong> Abogado. ${esc(colegiado)} (https://www.icatoledo.es). Colegiado también en el Ilustre Colegio de la Abogacía de Madrid, con el n.º 85.060.</li>
   <li><strong>Titulación:</strong> ${esc(site.titulo)}, expedida en ${esc(site.paisTitulo)}.</li>
   <li><strong>Normas profesionales aplicables:</strong> Estatuto General de la Abogacía Española (Real Decreto 135/2021, de 2 de marzo), Código Deontológico de la Abogacía Española y normativa del ${esc(site.colegio)}, accesibles en www.abogacia.es y en la web del Colegio.</li>
 </ul>
 <h2>2. Objeto</h2>
 <p>Esta web informa sobre los servicios profesionales del despacho en materia de multas y delitos de tráfico. Su contenido es general y no constituye asesoramiento jurídico. La relación profesional solo nace con la aceptación del encargo, que se formaliza por escrito con hoja de encargo.</p>
 <h2>3. Precios</h2>
-<p>Los precios publicados son orientativos. Corresponden a honorarios profesionales por trámite y no incluyen el IVA salvo indicación expresa. No incluyen tasas, procurador ni recursos distintos del contratado. El encargo concreto y su precio se confirman por escrito antes de empezar.</p>
+<p>Los precios publicados son orientativos. Corresponden a honorarios profesionales por trámite e incluyen el IVA (21 %). No incluyen tasas, procurador ni recursos distintos del contratado. El encargo concreto y su precio se confirman por escrito antes de empezar.</p>
 <h2>4. Asistente de inteligencia artificial</h2>
 <p>La web incluye un asistente automatizado y una herramienta de análisis de multas que ofrecen información general. Se identifican como tales, no prestan asesoramiento jurídico, no ofrecen probabilidades de éxito y sus respuestas pueden contener errores. Ninguna respuesta implica aceptación de encargo ni valoración del caso por el abogado.</p>
-<h2>5. Propiedad intelectual</h2>
+<h2 id="opiniones">5. Opiniones de Google</h2>
+<p>La valoración que se muestra procede de la ficha del despacho en Google, en la fecha indicada junto a ella. Las opiniones las publican los usuarios en Google, que aplica sus propias normas. El despacho no garantiza que quienes opinan hayan contratado sus servicios. Se muestran la nota media y el número total, sin seleccionar opiniones. En la ficha pueden leerse todas.</p>
+<h2>6. Propiedad intelectual</h2>
 <p>Los textos, el diseño, las fotografías y el código de esta web pertenecen al titular, salvo indicación en contrario. Iconos: Lucide (licencia ISC) y Simple Icons (CC0).</p>
-<h2>6. Responsabilidad</h2>
+<p>Las fotografías genéricas proceden de Unsplash y se usan con su licencia. Autores: amielgross, amstram, chuttersnap, hyson, kimileee, seargreyson. No muestran al despacho ni a sus clientes.</p>
+<h2>7. Responsabilidad</h2>
 <p>El titular no responde del uso que se haga de la información general publicada ni de interrupciones técnicas del servicio. Los enlaces a sitios de terceros se ofrecen solo como referencia.</p>
-<h2>7. Legislación aplicable</h2>
+<h2>8. Legislación aplicable</h2>
 <p>Se aplica la legislación española.</p>`);
 
 legal("/privacidad", "Política de privacidad", `
@@ -712,10 +736,10 @@ legal("/cookies", "Política de cookies", `
 <p>${esc(site.abogado)}, NIF ${esc(site.nif)}, ${colegiado}. Domicilio profesional: ${esc(direccionTxt)}. Correo electrónico: ${esc(site.email)}.</p>
 <h2>Qué cookies se utilizan</h2>
 <p>Esta web <strong>no instala ninguna cookie de análisis si usted no las acepta</strong>. Las tipografías y los iconos se sirven desde el propio dominio. Al aceptar las cookies de análisis se carga Google Tag Manager, que activa Google Analytics.</p>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.95rem">
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabla de cookies"><table style="width:100%;border-collapse:collapse;font-size:.95rem">
 <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Nombre</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Titular</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Finalidad</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Duración</th><th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Tipo</th></tr></thead>
 <tbody>
-<tr><td style="padding:8px;border-bottom:1px solid #ccc">cookies-consent-v1</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia (almacenamiento local)</td><td style="padding:8px;border-bottom:1px solid #ccc">Guarda si ha aceptado o rechazado las cookies de análisis.</td><td style="padding:8px;border-bottom:1px solid #ccc">Hasta que usted la borre</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">cookies-consent-v1</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia (almacenamiento local)</td><td style="padding:8px;border-bottom:1px solid #ccc">Guarda si ha aceptado o rechazado las cookies de análisis.</td><td style="padding:8px;border-bottom:1px solid #ccc">24 meses o hasta que usted la borre</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">sessionStorage del asistente</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia</td><td style="padding:8px;border-bottom:1px solid #ccc">Conserva la conversación del chat al cambiar de página.</td><td style="padding:8px;border-bottom:1px solid #ccc">Hasta cerrar la pestaña</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Distingue usuarios para elaborar estadísticas de uso.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga_&lt;ID&gt;</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Mantiene el estado de la sesión de Google Analytics 4.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
@@ -736,7 +760,7 @@ legal("/cookies", "Política de cookies", `
 <p>Puede ejercer sus derechos escribiendo a ${esc(site.email)}. Más información en la <a href="/privacidad/">política de privacidad</a>. También puede reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>`);
 
 // ------------------------------------------------------------------ 404, sitemap, robots, llms
-write("/404.html", layout({ path: "/404", noindex: true, title: `Página no encontrada | ${site.despacho}`, description: "Página no encontrada.", body: `<section class="page-hero"><div class="wrap narrow"><h1>Esta página no existe</h1><p class="lead">Puede que la dirección haya cambiado. Si tiene una multa, empiece por aquí:</p>${ctaActions("actions-light")}</div></section>` }));
+write("/404.html", layout({ path: "/404", noindex: true, title: titulo(`Página no encontrada`), description: "Página no encontrada.", body: `<section class="page-hero"><div class="wrap narrow"><h1>Esta página no existe</h1><p class="lead">Puede que la dirección haya cambiado. Si tiene una multa, empiece por aquí:</p>${ctaActions("actions-light")}</div></section>` }));
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
@@ -747,9 +771,9 @@ ${pages.map((p) => `  <url><loc>${site.url}${p === "/" ? "/" : p + "/"}</loc><la
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(join(OUT, "llms.txt"), `# ${site.despacho} · ${site.marca}
 
-> Recurso de multas de tráfico y defensa en delitos de tráfico. Abogado: ${site.abogado}, ${colegiado}. Despacho en ${dir.localidad} (${dir.provincia}) desde ${site.desde}.
+> Recurso de multas de tráfico y defensa en delitos de tráfico. Abogado: ${site.abogado}, ${colegiado}. Despacho en ${dir.localidad} (${dir.provincia}) desde ${site.enIllescasDesde}.
 
-## Servicios y precios orientativos (IVA no incluido)
+## Servicios y precios orientativos (IVA incluido)
 ${servicios.map((s) => `- [${s.titulo}](${site.url}/${s.slug}/): ${s.resumen} Precio: ${precioTxt(s)}.`).join("\n")}
 
 ## Plazos y guías

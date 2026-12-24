@@ -19,6 +19,7 @@ export async function onRequestPost({ request, env }) {
     email: clean(b.email, 160),
     area: clean(b.area, 120),
     mensaje: clean(b.mensaje, 3000),
+    cuando: clean(b.cuando, 80),
     urgente: b.urgente === "si",
     origen: clean(b.origen, 120),
     pagina: clean(b.pagina, 200),
@@ -36,13 +37,14 @@ export async function onRequestPost({ request, env }) {
   const fecha = new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" });
   const filas = [
     ["Nombre", d.nombre], ["Teléfono", d.telefono], ["Email", d.email || "—"], ["Asunto", d.area || "—"],
+    ["Llamar", d.cuando || "—"],
     ["Urgente", d.urgente ? "SÍ" : "No"], ["Formulario", d.origen || d.pagina], ["Fecha", fecha],
   ];
-  const html = `<h2 style="font-family:Arial">${d.urgente ? "⚠️ URGENTE — " : ""}Nueva consulta web</h2>
-<table style="font-family:Arial;font-size:14px;border-collapse:collapse">${filas
+  const html = `<h2 style="font-family:'Segoe UI',system-ui,sans-serif">${d.urgente ? "⚠️ URGENTE — " : ""}Nueva consulta web</h2>
+<table style="font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;border-collapse:collapse">${filas
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#555"><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>
-<p style="font-family:Arial;font-size:14px;white-space:pre-wrap;border-left:3px solid #b8924a;padding-left:10px">${esc(d.mensaje || "(sin mensaje)")}</p>
-<p style="font-family:Arial;font-size:12px;color:#888">Consentimiento RGPD aceptado en el formulario. Suprimir si no hay encargo (máx. 12 meses).</p>`;
+<p style="font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;white-space:pre-wrap;border-left:3px solid #b8924a;padding-left:10px">${esc(d.mensaje || "(sin mensaje)")}</p>
+<p style="font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;color:#888">Consentimiento RGPD aceptado en el formulario. Suprimir si no hay encargo (máx. 12 meses).</p>`;
 
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
