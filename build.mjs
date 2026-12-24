@@ -88,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224">
 <script>document.documentElement.classList.add("js")</script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
@@ -163,9 +163,9 @@ ${body}
   ${penal ? `<a class="dock-main" href="#consulta">${I("email")}<span>Pedir cita</span></a>` : site.asistenteIA ? `<a class="dock-main" href="/analizar-multa/">${I("lista")}<span>Analizar multa</span></a>` : `<a class="dock-main" href="/contacto/">${I("email")}<span>Consulta</span></a>`}
 </nav>
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I("whatsapp")}</a>
-<script src="/assets/app.js" defer></script>
-<script src="/assets/cookies.js" defer></script>
-${site.asistenteIA ? `<script src="/assets/chat.js" defer></script>` : ""}
+<script src="/assets/app.js?v=20261224" defer></script>
+<script src="/assets/cookies.js?v=20261224" defer></script>
+${site.asistenteIA ? `<script src="/assets/chat.js?v=20261224" defer></script>` : ""}
 </body>
 </html>`;
 }
