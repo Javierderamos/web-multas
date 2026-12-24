@@ -88,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20261224">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224b">
 <script>document.documentElement.classList.add("js")</script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
@@ -128,6 +128,7 @@ ${body}
       <p><strong>${esc(site.despacho)}</strong><br>${esc(site.abogado)}<br>${esc(colegiado)}<br>En ejercicio desde 2009<br>En Illescas desde 2013</p>
       ${site.googleReviewsUrl ? `<p>${site.opiniones.nota} sobre 5 · ${opinionesTxt}<br><a href="${esc(site.googleReviewsUrl)}" target="_blank" rel="noopener">Leer las opiniones en Google</a><br><a href="/aviso-legal/#opiniones">Cómo se muestran las opiniones</a></p>` : ""}
       <p class="footer-social">${Object.entries(site.redes).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k === "tiktok" ? "TikTok" : k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</p>
+      <p class="aeafa"><img src="/assets/aeafa.webp" width="230" height="59" alt="Asociación Española de Abogados de Familia (AEAFA)" loading="lazy" decoding="async"></p>
     </div>
     <div>
       <p class="footer-h">Despacho</p>
@@ -163,9 +164,9 @@ ${body}
   ${penal ? `<a class="dock-main" href="#consulta">${I("email")}<span>Pedir cita</span></a>` : site.asistenteIA ? `<a class="dock-main" href="/analizar-multa/">${I("lista")}<span>Analizar multa</span></a>` : `<a class="dock-main" href="/contacto/">${I("email")}<span>Consulta</span></a>`}
 </nav>
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I("whatsapp")}</a>
-<script src="/assets/app.js?v=20261224" defer></script>
-<script src="/assets/cookies.js?v=20261224" defer></script>
-${site.asistenteIA ? `<script src="/assets/chat.js?v=20261224" defer></script>` : ""}
+<script src="/assets/app.js?v=20261224b" defer></script>
+<script src="/assets/cookies.js?v=20261224b" defer></script>
+${site.asistenteIA ? `<script src="/assets/chat.js?v=20261224b" defer></script>` : ""}
 </body>
 </html>`;
 }

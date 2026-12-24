@@ -762,3 +762,7 @@ html { scroll-padding-top: 166px; }
   #cookie-banner{left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));width:100%;max-width:none;padding:14px 20px 16px;border:0;border-top:1px solid #17191c;box-shadow:none;font-size:.86rem}
   #cookie-banner p{margin-bottom:10px}
 }
+
+/* Logo AEAFA en el pie */
+.aeafa{grid-column:1/-1;margin:8px 0 0}
+.aeafa img{display:block;width:230px;max-width:100%;height:auto;background:#fff;padding:10px 14px;border-radius:4px;box-sizing:border-box}
