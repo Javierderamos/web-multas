@@ -16,7 +16,6 @@ export const site = {
   colegioSigla: "ICA Toledo",
   numColegiado: "2.885",
   desde: 2009,
-  enIllescasDesde: 2013,
   titulo: "Licenciado en Derecho", // LSSI art. 10.1.d.2º
   paisTitulo: "España",
 

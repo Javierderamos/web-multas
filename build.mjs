@@ -125,7 +125,7 @@ ${body}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <p><strong>${esc(site.despacho)}</strong><br>${esc(site.abogado)}<br>${esc(colegiado)}<br>En ejercicio desde 2009<br>En Illescas desde 2013</p>
+      <p><strong>${esc(site.despacho)}</strong><br>${esc(site.abogado)}<br>${esc(colegiado)}<br>Abogado en ejercicio desde ${site.desde}</p>
       ${site.googleReviewsUrl ? `<p>${site.opiniones.nota} sobre 5 · ${opinionesTxt}<br><a href="${esc(site.googleReviewsUrl)}" target="_blank" rel="noopener">Leer las opiniones en Google</a><br><a href="/aviso-legal/#opiniones">Cómo se muestran las opiniones</a></p>` : ""}
       <p class="footer-social">${Object.entries(site.redes).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k === "tiktok" ? "TikTok" : k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</p>
       <p class="aeafa"><img src="/assets/aeafa.webp" width="230" height="59" alt="Asociación Española de Abogados de Familia (AEAFA)" loading="lazy" decoding="async"></p>
@@ -338,7 +338,7 @@ const aboutBlock = () => `
     <div class="about-photo" data-reveal>${foto("javier-titulos", "(min-width:901px) 55vw, 100vw", "60% 30%")}</div>
     <div class="about-copy" data-reveal>
       <h2>Le atiende el abogado, de principio a fin</h2>
-      <p>Soy ${esc(site.abogado)}, abogado colegiado en el ${esc(site.colegio)} con el n.º ${esc(site.numColegiado)} y titular de mi propio despacho en ${esc(dir.localidad)} desde ${site.enIllescasDesde}.</p>
+      <p>Soy ${esc(site.abogado)}, abogado colegiado en el ${esc(site.colegio)} con el n.º ${esc(site.numColegiado)} y en ejercicio desde ${site.desde}, titular de mi propio despacho en ${esc(dir.localidad)}.</p>
       <p>Reviso personalmente cada multa, le explico qué se puede hacer y qué no, y presento los escritos por vía telemática ante la DGT, los ayuntamientos y las comunidades autónomas. Las multas pueden tramitarse a distancia; los delitos de tráfico los defiendo en los juzgados de ${esc(site.zonas.slice(0, 4).join(", "))} y partidos cercanos.</p>
       <ul class="ticks">
         <li>Precio orientativo publicado y confirmado por escrito antes de empezar.</li>
@@ -389,7 +389,7 @@ write("/", layout({
       ${ctaActions("actions-light")}
       <ul class="hero-trust">
         <li>${I("escudo")} ${esc(site.colegioSigla)} n.º ${esc(site.numColegiado)}</li>
-        <li>${I("casa")} Despacho en ${esc(dir.localidad)} desde ${site.enIllescasDesde}</li>
+        <li>${I("casa")} Abogado en ejercicio desde ${site.desde}, con despacho en ${esc(dir.localidad)}</li>
         <li>${I("euro")} Alegaciones desde 181,50 €, IVA incluido (orientativo)</li>
       </ul>
     </div>
@@ -611,19 +611,19 @@ if (site.asistenteIA) write("/analizar-multa", layout({
 write("/despacho", layout({
   path: "/despacho",
   title: titulo(`${site.abogado}, abogado de multas en Illescas`),
-  description: `${site.abogado}, colegiado n.º ${site.numColegiado}. Despacho en Illescas (Toledo) desde ${site.enIllescasDesde}. Recursos de multas en toda España y delitos de tráfico.`,
+  description: `${site.abogado}, colegiado n.º ${site.numColegiado}. Abogado en ejercicio desde ${site.desde}, con despacho en Illescas (Toledo). Recursos de multas en toda España y delitos de tráfico.`,
   jsonld: [orgLd, { "@context": "https://schema.org", "@type": "Person", name: site.abogado, jobTitle: "Abogado", image: site.url + "/assets/fachada.jpg", worksFor: { "@id": site.url + "/#despacho" }, memberOf: { "@type": "Organization", name: site.colegio } }],
   body: `
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>El abogado</span></nav>
   <h1>${esc(site.abogado)}</h1>
-  <p class="lead">${esc(colegiado)}. Titular de ${esc(site.despacho)}, en ${esc(dir.localidad)}, desde ${site.enIllescasDesde}.</p>
+  <p class="lead">${esc(colegiado)}. Abogado en ejercicio desde ${site.desde} y titular de ${esc(site.despacho)}, en ${esc(dir.localidad)}.</p>
 </div></section>
 <section class="sec"><div class="wrap two">
   <figure class="portrait" data-reveal>${foto("javier-mesa", "(min-width:901px) 42vw, 100vw", "50% 30%")}</figure>
   <div data-reveal>
     <h2>Quién lleva su recurso</h2>
-    <p>Empecé a ejercer por cuenta propia en 2011, en la calle Génova de Madrid, y en ${site.enIllescasDesde} me trasladé a ${esc(dir.localidad)}. Desde el principio trabajo con una idea sencilla: quien me encarga un asunto sabe en todo momento quién lo lleva y en qué punto está.</p>
+    <p>Comencé a ejercer la abogacía en ${site.desde}. Inicié mi actividad por cuenta propia en Madrid y posteriormente trasladé mi despacho a ${esc(dir.localidad)}. Desde el principio trabajo con una idea sencilla: quien me encarga un asunto sabe en todo momento quién lo lleva y en qué punto está.</p>
     <p>En materia de tráfico preparo alegaciones y recursos contra multas de la DGT, ayuntamientos y comunidades autónomas, que se presentan por vía telemática desde cualquier lugar de España. Cuando la conducta es delito (alcoholemia, velocidad muy elevada, negativa a las pruebas o conducción sin permiso) asumo la defensa ante el juzgado.</p>
     <ul class="ticks">
       <li>Atención personal del abogado titular.</li>
@@ -772,7 +772,7 @@ ${pages.map((p) => `  <url><loc>${site.url}${p === "/" ? "/" : p + "/"}</loc><la
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(join(OUT, "llms.txt"), `# ${site.despacho} · ${site.marca}
 
-> Recurso de multas de tráfico y defensa en delitos de tráfico. Abogado: ${site.abogado}, ${colegiado}. Despacho en ${dir.localidad} (${dir.provincia}) desde ${site.enIllescasDesde}.
+> Recurso de multas de tráfico y defensa en delitos de tráfico. Abogado: ${site.abogado}, ${colegiado}. Abogado en ejercicio desde ${site.desde}, con despacho en ${dir.localidad} (${dir.provincia}).
 
 ## Servicios y precios orientativos (IVA incluido)
 ${servicios.map((s) => `- [${s.titulo}](${site.url}/${s.slug}/): ${s.resumen} Precio: ${precioTxt(s)}.`).join("\n")}
