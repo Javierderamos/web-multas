@@ -166,7 +166,7 @@ ${body}
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I("whatsapp")}</a>
 <script src="/assets/app.js?v=20261224b" defer></script>
 <script src="/assets/cookies.js?v=20261224b" defer></script>
-${site.asistenteIA ? `<script src="/assets/chat.js?v=20261224b" defer></script>` : ""}
+${site.asistenteIA ? `<script src="/assets/chat.js?v=20261225" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -594,7 +594,7 @@ if (site.asistenteIA) write("/analizar-multa", layout({
     <label>Fecha en que la recibió<input type="date" name="fecha"></label>
     <label>Cuéntenos lo ocurrido *<textarea name="relato" rows="6" required maxlength="4000" placeholder="Qué pasó, dónde, si conducía usted y qué le preocupa. Sin nombres ni datos personales."></textarea></label>
     <label class="file">Foto de la multa (opcional)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"><span class="file-hint">JPG, PNG o WebP. La foto se reduce de tamaño en su móvil, pero <strong>sí se envía</strong>: llega a nuestro servidor y al servicio de inteligencia artificial que la analiza. No la guardamos. Tape antes su nombre, DNI y dirección.</span></label>
-    <label class="check"><input type="checkbox" name="rgpd" required> <span>Entiendo que es una orientación automatizada y acepto la <a href="/privacidad/" target="_blank">política de privacidad</a>. *</span></label>
+    <label class="check"><input type="checkbox" name="rgpd" required> <span>Entiendo que es una orientación automatizada. He leído la <a href="/privacidad/" target="_blank">política de privacidad</a> y consiento que mi relato y, si la adjunto, la foto se envíen a un servicio de inteligencia artificial (Anthropic, Estados Unidos) para generarla. *</span></label>
     <button class="btn btn-primary" type="submit">${I("lista")} Analizar mi multa</button>
     <p class="form-msg" role="status" aria-live="polite"></p>
   </form>
@@ -710,19 +710,21 @@ legal("/privacidad", "Política de privacidad", `
 <h2>2. Qué datos tratamos y para qué</h2>
 <ul>
   <li><strong>Formulario de contacto:</strong> nombre, teléfono, email y la información que nos facilite sobre su multa, para atender su consulta y, en su caso, preparar el encargo.</li>
-  <li><strong>Asistente y análisis de multas con IA:</strong> el texto que escriba y, si la adjunta, la imagen de la notificación, para generar una respuesta automática en ese momento. El despacho no guarda esas conversaciones. Tape en las imágenes los datos personales.</li>
+  <li><strong>Asistente y análisis de multas con IA:</strong> el texto que escriba y, si la adjunta, la imagen de la notificación, para generar una respuesta automática en ese momento. El despacho no guarda esas conversaciones. El proveedor de inteligencia artificial elimina los textos e imágenes, como regla general, en un plazo máximo de 30 días; puede conservarlos más tiempo por obligación legal o si detecta un incumplimiento de sus normas de uso. Tape en las imágenes los datos personales.</li>
+  <li><strong>Navegación y seguridad:</strong> Cloudflare trata datos técnicos de la visita (como la dirección IP y el navegador) para proteger la web (interés legítimo, art. 6.1.f RGPD). Las estadísticas de Google Analytics solo se recogen si acepta las cookies de análisis.</li>
   <li><strong>WhatsApp:</strong> si nos escribe por WhatsApp, los mensajes los trata también WhatsApp Ireland Ltd. conforme a su propia política.</li>
   <li><strong>Clientes:</strong> los datos necesarios para el encargo y para cumplir obligaciones legales.</li>
 </ul>
+<p>Los datos que se piden como obligatorios son necesarios para atenderle; si no los facilita, no podremos responder a su consulta. El resto son voluntarios. No se toman decisiones automatizadas con efectos jurídicos ni se elaboran perfiles: las respuestas de la inteligencia artificial son orientativas.</p>
 <p>Los datos sobre infracciones penales o administrativas solo se tratan para valorar y, en su caso, ejercer su defensa, con sujeción al secreto profesional.</p>
 <h2>3. Base jurídica</h2>
-<p>Su consentimiento (art. 6.1.a RGPD) para las consultas y el uso del asistente; la ejecución del contrato de servicios (art. 6.1.b) para los clientes; y el cumplimiento de obligaciones legales (art. 6.1.c).</p>
+<p>Su consentimiento (art. 6.1.a RGPD) para las consultas y el uso del asistente; la ejecución del contrato de servicios (art. 6.1.b) para los clientes; y el cumplimiento de obligaciones legales (art. 6.1.c). La seguridad de la web se basa en el interés legítimo (art. 6.1.f).</p>
 <h2>4. Conservación</h2>
 <p>Las consultas que no den lugar a encargo se suprimen en un plazo máximo de 12 meses. Los datos de clientes se conservan durante la relación profesional y los plazos legales de prescripción de responsabilidades.</p>
 <h2>5. Destinatarios y encargados del tratamiento</h2>
 <p>No cedemos sus datos a terceros salvo obligación legal o cuando sea necesario para su defensa (organismos sancionadores, juzgados, procuradores). Para que la web funcione intervienen estos proveedores, como encargados del tratamiento:</p>
 <ul>
-  <li><strong>Cloudflare, Inc.</strong>: alojamiento de la web y procesamiento de los formularios.</li>
+  <li><strong>Cloudflare, Inc.</strong>: alojamiento y seguridad de la web y procesamiento de los formularios.</li>
   <li><strong>Resend</strong>: envío al despacho, por correo electrónico, de los formularios de contacto.</li>
   <li><strong>Anthropic</strong>: modelo de inteligencia artificial que genera las respuestas del asistente y del analizador.</li>
 </ul>
@@ -742,6 +744,7 @@ legal("/cookies", "Política de cookies", `
 <tbody>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">cookies-consent-v1</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia (almacenamiento local)</td><td style="padding:8px;border-bottom:1px solid #ccc">Guarda si ha aceptado o rechazado las cookies de análisis.</td><td style="padding:8px;border-bottom:1px solid #ccc">24 meses o hasta que usted la borre</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">sessionStorage del asistente</td><td style="padding:8px;border-bottom:1px solid #ccc">Propia</td><td style="padding:8px;border-bottom:1px solid #ccc">Conserva la conversación del chat al cambiar de página.</td><td style="padding:8px;border-bottom:1px solid #ccc">Hasta cerrar la pestaña</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #ccc">cf_clearance</td><td style="padding:8px;border-bottom:1px solid #ccc">Cloudflare (seguridad)</td><td style="padding:8px;border-bottom:1px solid #ccc">Comprueba que la visita no procede de un programa automático malicioso.</td><td style="padding:8px;border-bottom:1px solid #ccc">Temporal</td><td style="padding:8px;border-bottom:1px solid #ccc">Técnica (exenta de consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Distingue usuarios para elaborar estadísticas de uso.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid #ccc">_ga_&lt;ID&gt;</td><td style="padding:8px;border-bottom:1px solid #ccc">Google (tercero)</td><td style="padding:8px;border-bottom:1px solid #ccc">Mantiene el estado de la sesión de Google Analytics 4.</td><td style="padding:8px;border-bottom:1px solid #ccc">2 años</td><td style="padding:8px;border-bottom:1px solid #ccc">Análisis (requiere consentimiento)</td></tr>
 </tbody></table></div>

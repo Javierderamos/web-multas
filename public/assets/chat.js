@@ -30,6 +30,8 @@
   textarea{flex:1;resize:none;border:1px solid #cdd4dc;border-radius:0;padding:9px 11px;font-size:16px;max-height:110px}
   button.send{border:0;background:#16383d;color:#fff;border-radius:0;padding:0 14px;font-weight:600;cursor:pointer}
   button[disabled]{opacity:.55}
+  .ok{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-top:1px solid #e3e7ec;background:#fff;font-size:12px;line-height:1.4;color:#1a1f36}
+  .ok input{width:18px;height:18px;flex:none;margin:0}.ok a{color:inherit}
   .fab svg{width:20px;height:20px}
   .fab:focus-visible,.x:focus-visible,button.send:focus-visible,textarea:focus-visible{outline:3px solid #16383d;outline-offset:2px}
   @media (max-width:720px){.fab{padding:12px;bottom:84px;right:12px}.fab .t{display:none}.panel{right:12px;bottom:146px;height:min(520px,calc(100dvh - 170px))}}
@@ -40,11 +42,22 @@
   <div class="body" aria-live="polite">
     <div class="note">Está hablando con un <b>sistema de inteligencia artificial</b>, no con el abogado. Ofrece información general que puede contener errores. No escriba nombres, DNI ni datos de otras personas. <a href="/privacidad/" style="color:inherit">Privacidad</a></div>
   </div>
+  <label class="ok"><input type="checkbox"> <span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que lo que escriba se envíe a un servicio de inteligencia artificial para responderme.</span></label>
   <form><textarea rows="1" maxlength="1500" placeholder="Escriba su consulta…" aria-label="Mensaje"></textarea><button class="send" type="submit">Enviar</button></form>
 </section>`;
 
   const fab = root.querySelector(".fab"), panel = root.querySelector(".panel"), body = root.querySelector(".body");
   const form = root.querySelector("form"), ta = root.querySelector("textarea"), sendBtn = root.querySelector(".send");
+
+  // Sin aceptación expresa no se puede escribir ni enviar nada al asistente.
+  const ok = root.querySelector(".ok input");
+  try { ok.checked = sessionStorage.getItem(KEY + "-ok") === "1"; } catch {}
+  const gate = () => { ta.disabled = sendBtn.disabled = !ok.checked; };
+  ok.addEventListener("change", () => {
+    try { sessionStorage.setItem(KEY + "-ok", ok.checked ? "1" : "0"); } catch {}
+    gate(); if (ok.checked) ta.focus();
+  });
+  gate();
 
   const add = (role, text) => {
     const d = document.createElement("div");
@@ -75,7 +88,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = ta.value.trim();
-    if (!text) return;
+    if (!text || !ok.checked) return;
     if (msgs.filter((m) => m.role === "user").length >= MAX_TURNS / 2) {
       add("assistant", "Hemos llegado al límite de esta conversación. Para seguir, lo mejor es que el abogado estudie su caso.");
       return addCta();
@@ -92,6 +105,6 @@
       if (j.contacto || !r.ok) addCta();
     } catch {
       typing.remove(); add("assistant", "Problema de conexión. Puede contactar directamente con el despacho."); addCta();
-    } finally { sendBtn.disabled = ta.disabled = false; ta.focus(); }
+    } finally { gate(); ta.focus(); }
   });
 })();

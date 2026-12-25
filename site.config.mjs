@@ -22,7 +22,7 @@ export const site = {
   nif: "07234718E", // LSSI art. 10.1.e — obligatorio
 
   direccion: { calle: "C/ Cardenal Cisneros, 7 (local)", cp: "45200", localidad: "Illescas", provincia: "Toledo" },
-  geo: null, // { lat: 40.12, lng: -3.84 } para el enlace «Cómo llegar»
+  geo: { lat: 40.1260182, lng: -3.8506445 }, // { lat: 40.12, lng: -3.84 } para el enlace «Cómo llegar»
 
   telefono: "698 418 109",
   telefonoE164: "+34698418109",
