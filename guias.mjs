@@ -12,7 +12,7 @@ const BOE = {
   stc52: { t: "Sentencia del Tribunal Constitucional 52/2014, de 10 de abril (Pleno), FJ 5", id: "BOE-A-2014-4822", url: "https://hj.tribunalconstitucional.es/es/Resolucion/Show/23903" },
 };
 
-export const fechaGuias = "17 de diciembre de 2026";
+export const fechaGuias = "28 de diciembre de 2026";
 
 export const guias = [
   {
@@ -287,6 +287,51 @@ export const guias = [
       { q: "¿Cuánto tarda en recuperarse el saldo de puntos?", a: "Dos años desde la última sanción firme que restó puntos, sin nuevas sanciones con pérdida de puntos. Entonces recupera los doce puntos del crédito inicial (art. 65.1 de la Ley de Tráfico)." },
       { q: "¿Cuántos puntos se recuperan con el curso?", a: "Como máximo seis, por una sola vez cada dos años. Los conductores profesionales pueden hacerlo una vez al año. El curso dura como máximo quince horas (art. 65.4)." },
       { q: "¿Me quitan puntos por una multa que he recurrido?", a: "Los puntos se restan cuando la sanción es firme en vía administrativa (art. 64.1). Mientras pueda recurrirse, la anotación de la pérdida depende de que la sanción adquiera firmeza." },
+    ],
+  },
+
+  {
+    slug: "conducir-sin-puntos-o-sin-carnet-delito",
+    titulo: "Conducir sin puntos o sin haber tenido carné: cuándo es delito",
+    corto: "Conducir sin puntos o sin carné",
+    description: "Conducir sin puntos, privado del permiso por un juez o sin haberlo obtenido nunca es delito (art. 384 CP). Penas, juicio rápido y cómo recuperarlo.",
+    respuesta: "Es <strong>delito</strong> conducir un vehículo de motor o ciclomotor tras la <strong>pérdida de vigencia por perder todos los puntos</strong>, estando <strong>privado del permiso por decisión judicial</strong> o <strong>sin haberlo obtenido nunca</strong> (art. 384 del Código Penal). La pena es de prisión de tres a seis meses, o multa de doce a veinticuatro meses, o trabajos en beneficio de la comunidad de treinta y uno a noventa días.",
+    servicio: "alcoholemia-delitos-trafico",
+    fuentes: ["cp", "ltsv", "lecrim"],
+    cuerpo: `
+<h2>Los tres casos que son delito</h2>
+<p>El art. 384 del Código Penal castiga a quien conduce un vehículo de motor o ciclomotor:</p>
+<ul>
+  <li>cuando su permiso ha perdido vigencia por la <strong>pérdida total de los puntos</strong>;</li>
+  <li>tras haber sido <strong>privado cautelar o definitivamente</strong> del permiso por decisión judicial;</li>
+  <li>sin haber obtenido <strong>nunca</strong> permiso o licencia de conducción.</li>
+</ul>
+<p>El artículo no exige haber causado un accidente ni haber creado un peligro concreto.</p>
+
+<h2>Qué penas prevé</h2>
+<p>Se aplica una de estas tres: <strong>prisión de tres a seis meses</strong>, <strong>multa de doce a veinticuatro meses</strong> o <strong>trabajos en beneficio de la comunidad de treinta y uno a noventa días</strong> (art. 384). La multa por meses se calcula con una cuota diaria, así que su importe total depende de lo que fije el juez.</p>
+
+<h2>Perder los puntos: cuándo ya no puede conducir</h2>
+<p>La vigencia del permiso está condicionada a no haber perdido el crédito de puntos (art. 61.3 de la Ley de Tráfico). Cuando se agota, la Administración notifica al interesado el acuerdo de pérdida de vigencia (art. 71.1). Si le llega esa notificación, no conduzca y consulte. Compruebe la fecha y la forma en que se notificó: conviene revisarlas antes de declarar.</p>
+
+<h2>Cómo suele tramitarse</h2>
+<p>Los delitos contra la seguridad del tráfico pueden seguir el <strong>juicio rápido</strong> cuando hay atestado y detención o citación ante el juzgado de guardia (art. 795 de la Ley de Enjuiciamiento Criminal). Si concurren los requisitos legales y usted presta conformidad ante ese juzgado, la pena solicitada se reduce en un tercio (art. 801). La conformidad tiene consecuencias, entre ellas los antecedentes penales: no la acepte sin que un abogado revise el atestado.</p>
+
+<h2>Cómo volver a conducir</h2>
+<p>Tras perder todos los puntos, no puede obtener un nuevo permiso hasta pasados <strong>seis meses</strong> desde la notificación (tres para conductores profesionales). Si vuelve a perderlos todos en los tres años siguientes a obtener el nuevo, el plazo sube a doce meses (seis para profesionales). Además debe superar un curso de sensibilización y reeducación vial y las pruebas que se determinen (art. 71.1 y 2 de la Ley de Tráfico).</p>
+<p>Si la privación la impuso un juez y fue <strong>superior a dos años</strong>, el permiso pierde su vigencia (art. 47 del Código Penal) y hay que obtener uno nuevo. Si fue igual o inferior a dos años, basta acreditar el curso (art. 73 de la Ley de Tráfico).</p>
+
+<h2>Qué hacer ahora</h2>
+<ol>
+  <li>Si le han citado, reúna la citación y el atestado o la denuncia.</li>
+  <li>Localice la notificación de la pérdida de vigencia o la sentencia que le privó del permiso.</li>
+  <li>No firme una conformidad sin asesoramiento.</li>
+  <li>No conduzca hasta tener el permiso en vigor.</li>
+</ol>`,
+    faq: [
+      { q: "¿Es delito conducir sin haber sacado nunca el carné?", a: "Sí. El art. 384 del Código Penal castiga conducir un vehículo de motor o ciclomotor sin haber obtenido nunca permiso o licencia de conducción." },
+      { q: "¿Qué pena tiene conducir sin puntos?", a: "Prisión de tres a seis meses, multa de doce a veinticuatro meses o trabajos en beneficio de la comunidad de treinta y uno a noventa días (art. 384 del Código Penal)." },
+      { q: "¿Cuándo puedo volver a sacar el carné si he perdido todos los puntos?", a: "Pasados seis meses desde la notificación del acuerdo (tres si es conductor profesional), tras superar un curso de reeducación vial y las pruebas correspondientes (art. 71 de la Ley de Tráfico). Los plazos se duplican si es la segunda pérdida en tres años desde el nuevo permiso." },
     ],
   },
 
