@@ -88,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20261224b">
+<link rel="stylesheet" href="/assets/styles.css?v=20261229c">
 <script>document.documentElement.classList.add("js")</script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
@@ -112,9 +112,9 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
       </ul>
     </nav>
   </div>
-  <div class="hdr-urg">
+  <div class="hdr-urg${penal ? "" : " hdr-consulta"}">
     <div class="wrap hdr-urg-in">
-      <span class="hdr-urg-txt">Asistencia urgente a detenidos</span>
+      <span class="hdr-urg-txt">${penal ? "Asistencia urgente a detenidos" : "Consultas sobre multas"}</span>
       <a class="hdr-urg-tel" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>
     </div>
   </div>
@@ -265,7 +265,7 @@ const anatomiaBlock = () => `
 
 // Infografía: línea de plazos
 const timelineBlock = ({ compact = false } = {}) => `
-<section class="sec sec-ink timeline-sec" id="plazos">
+<section class="sec timeline-sec" id="plazos">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2>El calendario de una multa</h2>
@@ -385,8 +385,12 @@ write("/", layout({
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1>Abogado para recurrir multas de tráfico. <span>Revísela antes de pagar.</span></h1>
-      <p class="lead">Recurro multas de la DGT, de ayuntamientos y de comunidades autónomas en toda España. Antes de empezar le digo si hay argumentos y cuánto le costará.</p>
-      ${ctaActions("actions-light")}
+      ${site.googleReviewsUrl ? `<p class="hero-nota"><strong>${site.opiniones.nota}</strong> en Google · ${site.opiniones.total} opiniones, ${site.opiniones.fecha}. <a href="/aviso-legal/#opiniones">Cómo se muestran</a></p>` : ""}
+      <p class="lead">Multas de la DGT, ayuntamientos y comunidades, en toda España. Antes de empezar le digo si hay argumentos y cuánto cuesta.</p>
+      <div class="actions actions-light hero-unico">
+        ${site.asistenteIA ? `<a class="btn btn-primary" href="/analizar-multa/">Analizar mi multa gratis</a>` : `<a class="btn btn-primary" href="/contacto/">Consultar mi multa</a>`}
+        <a class="hero-alt" href="${wa()}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <ul class="hero-trust">
         <li>${I("escudo")} ${esc(site.colegioSigla)} n.º ${esc(site.numColegiado)}</li>
         <li>${I("casa")} Abogado en ejercicio desde ${site.desde}, con despacho en ${esc(dir.localidad)}</li>

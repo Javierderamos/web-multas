@@ -2,10 +2,24 @@
 // Variables en Cloudflare: RESEND_API_KEY, MAIL_TO, MAIL_FROM.
 import { json, sameOrigin, rateLimited, readJson, clean } from "../../lib/common.mjs";
 
+// Webs del despacho que envían aquí su formulario.
+const WEBS = ["abogadoillescas.es", "divorciosillescas.com", "divorciostoledo.com", "drgabogados.com", "drgabogadosmadrid.com"]
+  .flatMap((d) => [`https://${d}`, `https://www.${d}`]);
+
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export async function onRequestPost({ request, env }) {
-  if (!sameOrigin(request)) return json({ ok: false, error: "Origen no permitido." }, 403);
+export async function onRequestPost(context) {
+  const res = await atender(context);
+  const origin = context.request.headers.get("Origin");
+  if (WEBS.includes(origin)) {
+    res.headers.set("Access-Control-Allow-Origin", origin);
+    res.headers.set("Vary", "Origin");
+  }
+  return res;
+}
+
+async function atender({ request, env }) {
+  if (!sameOrigin(request) && !WEBS.includes(request.headers.get("Origin"))) return json({ ok: false, error: "Origen no permitido." }, 403);
   if (rateLimited(request, "contacto", 8)) return json({ ok: false, error: "Demasiados envíos. Inténtelo más tarde." }, 429);
 
   let b;
