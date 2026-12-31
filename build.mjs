@@ -133,7 +133,7 @@ ${body}
     <div>
       <p class="footer-h">Despacho</p>
       <p>${esc(direccionTxt)}</p>
-      <p>${tel}<br>${mail}</p>
+      <p>${tel}<br>WhatsApp: <a href="${wa()}" target="_blank" rel="noopener">${esc(site.telefono)}</a><br>${mail}</p>
       <p class="footer-muted">${esc(site.horario)}</p>
     </div>
     <div>
