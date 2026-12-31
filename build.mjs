@@ -115,7 +115,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
   <div class="hdr-urg${penal ? "" : " hdr-consulta"}">
     <div class="wrap hdr-urg-in">
       <span class="hdr-urg-txt">${penal ? "Asistencia urgente a detenidos" : "Consultas sobre multas"}</span>
-      <a class="hdr-urg-tel" href="tel:${site.telefonoE164}">${I("telefono")} ${esc(site.telefono)}</a>
+      <a class="hdr-urg-tel" href="tel:${penal ? "+34640085417" : site.telefonoE164}">${I("telefono")} ${penal ? "640 085 417" : esc(site.telefono)}</a>
     </div>
   </div>
 </header>
